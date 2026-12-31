@@ -57,3 +57,6 @@ article h2 a:hover, article h3 a:hover { text-decoration: underline; text-decora
 
 footer { padding: 3rem var(--kenar); }
 footer p { max-width: 70ch; margin-top: 1rem; }
+.editor { padding: 0 var(--kenar) 2rem; }
+.editor h3 { font-size: 1.75rem; }
+.editor p { margin-top: .65rem; max-width: 68ch; }

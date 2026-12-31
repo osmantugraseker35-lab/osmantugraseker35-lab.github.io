@@ -141,6 +141,11 @@ ${lang === 'en' ? `      <h2 id="herkes" class="ara">${w.everyone}</h2>\n` : ''}
     </section>`;
   const forDevelopers = `    <section aria-labelledby="kod">
       <h2 id="kod" class="ara">${w.developers}</h2>
+      <div class="editor">
+        <h3>VS Code &amp; Visual Studio</h3>
+        <p>${lang === 'tr' ? 'GeriSar, Defter, Kilit ve Sapma’yı açık dosyan üzerinde çalıştır. VS Code eklentisini veya Visual Studio Harici Araçlar paketini indir.' : 'Run GeriSar, Defter, Kilit and Sapma on the current file. Get the VS Code extension or the Visual Studio External Tools package.'}</p>
+        <p class="git"><a href="${code('editor-araclari')}/releases/latest/download/Editor-Araclari.vsix">VS Code (.vsix)</a> <a href="${code('editor-araclari')}/releases/latest/download/VisualStudio.zip">Visual Studio (.zip)</a> <a href="${code('editor-araclari')}#readme">${lang === 'tr' ? 'Kurulum' : 'Setup'}</a></p>
+      </div>
 ${developers.map((id) => row(id, 3, false)).join('\n')}
     </section>`;
   const forPrinters = `    <section aria-labelledby="maket" class="maketler">
