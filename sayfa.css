@@ -54,3 +54,6 @@ article h2 a:hover, article h3 a:hover { text-decoration: underline; text-decora
   .satir img { align-self: end; padding-top: 2.25rem; }
   .maketler ul { grid-template-columns: repeat(5, 1fr); }
 }
+
+footer { padding: 3rem var(--kenar); }
+footer p { max-width: 70ch; margin-top: 1rem; }

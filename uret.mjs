@@ -30,6 +30,11 @@ const programs = {
     tr: ['Ortak yazı düzenleyicisi kendi sunucumda dursun.', 'Birkaç kişi aynı metne yazar, bağlantı kopsa da devam eder, geri gelince hepsi birleşir. Sayfadaki deneme tek tarayıcıda üç kişiyi canlandırır, başkalarıyla yazmak için sunucuyu çalıştırmak gerekir.'],
     en: ['I want a shared text editor on my own server.', 'Several people type in one text, keep going offline and merge when they reconnect. The page simulates three people in one browser. To write with others, run the server.'],
   },
+  sapma: {
+    name: 'sapma', color: '#153d39', english: '?lang=en',
+    tr: ['API yanıtında ne değişti?', 'İki JSON örneğini karşılaştır. Kaybolan alanları, yeni alanları ve tür değişikliklerini gör. Veriler tarayıcıda kalır.'],
+    en: ['What changed in the API response?', 'Compare two JSON samples to spot missing fields, additions and type changes. Your data stays in the browser.'],
+  },
   kordugum: {
     name: 'kördüğüm', color: '#23315e', english: 'en/',
     tr: ['Bir metin sunucuyu kilitledi, hangi regex yüzünden?', 'Kilitlenen regexi ve onu kilitleyen metni bulur, aynı eşleştiğini kanıtladığı hızlı karşılığını yazar. Komut satırı ve ESLint kuralı var.'],
@@ -37,8 +42,8 @@ const programs = {
   },
   kilit: {
     name: 'kilit', color: '#17455c',
-    tr: ['Bu taşıma canlıdaki tabloyu kilitler mi?', 'SQL’i gömülü bir Postgres’te çalıştırır, hangi tablonun ne zamana kadar okunamadığını ya da yazılamadığını gösterir.'],
-    en: ['Will this migration lock a live table?', 'Runs your SQL in an embedded Postgres and shows which tables cannot be read or written, and until when.'],
+    tr: ['Bu taşıma canlıdaki tabloyu kilitler mi?', 'SQL’i gömülü bir Postgres’te çalıştırır, hangi tablonun ne zamana kadar okunamadığını ya da yazılamadığını gösterir. --siki ile uyarılar da CI işini durdurur.'],
+    en: ['Will this migration lock a live table?', 'Runs your SQL in an embedded Postgres and shows which tables cannot be read or written, and until when. Use --siki to fail CI on warnings.'],
   },
   kaynak: {
     name: 'kaynak', color: '#4b2e5e',
@@ -47,8 +52,8 @@ const programs = {
   },
   gerisar: {
     name: 'gerisar', color: '#1d4a63',
-    tr: ['Bu değişken ne zaman bozuldu?', 'Python programını satır satır kaydeder, ileri geri sardırır. Değişkene tıklayınca onu değiştiren satırları sıralar.'],
-    en: ['When did this variable go wrong?', 'Records a Python program line by line and lets you scrub back and forth. Click a variable to list every line that changed it.'],
+    tr: ['Bu değişken ne zaman bozuldu?', 'Python programını satır satır kaydeder, ileri geri sardırır. Komut satırında --haric ile dosya ve klasörleri kaydın dışında tutabilirsin.'],
+    en: ['When did this variable go wrong?', 'Records a Python program line by line and lets you scrub back and forth. Use --haric to skip files and folders in the trace.'],
   },
   kanca: {
     name: 'kanca', color: '#5b2c00', download: true,
@@ -62,8 +67,8 @@ const programs = {
   },
   defter: {
     name: 'defter', color: '#4a1420',
-    tr: ['SQL denemek istiyorum, kurmadan.', 'Tablo aç, CSV yükle, SQL ile sor. Arkasında Python’la sıfırdan yazılmış bir veritabanı var.'],
-    en: ['I want to try SQL without installing anything.', 'Create a table, load a CSV, query it. Behind it is a database written from scratch in Python.'],
+    tr: ['SQL denemek istiyorum, kurmadan.', 'Tablo aç, CSV yükle, SQL ile sor. Python ile yazılan veritabanında komut satırından CSV ve JSON çıktısı alabilirsin.'],
+    en: ['I want to try SQL without installing anything.', 'Create a table, load a CSV, query it. The Python database also exports CSV and JSON from the command line.'],
   },
   hece: {
     name: 'hece', color: '#7b2d12',
@@ -72,12 +77,12 @@ const programs = {
   },
   arabul: {
     name: 'arabul', color: '#1c2a52',
-    tr: ['Kelime ek alınca arama bulamıyor.', '“Kitaplarımızdan” yazınca “kitabı” geçen sayfayı da bulur. Kendi Word, epub ve altyazı dosyalarında da arar.'],
-    en: ['Search misses Turkish words with suffixes.', 'Finds a page that says “kitabı” when you type “kitaplarımızdan”. No server needed.'],
+    tr: ['Kelime ek alınca arama bulamıyor.', '“Kitaplarımızdan” yazınca “kitabı” geçen sayfayı da bulur. Komut satırında --desen ile hangi sayfaların aranacağını seç.'],
+    en: ['Search misses Turkish words with suffixes.', 'Finds a page that says “kitabı” when you type “kitaplarımızdan”. Filter pages with --desen in the CLI.'],
   },
 };
 const everyone = ['cizelge', 'suret', 'flowchartmaker', 'baski-kontrol'];
-const developers = ['kordugum', 'kilit', 'kaynak', 'gerisar', 'kanca', 'beraber', 'cogunluk', 'defter', 'hece', 'arabul'];
+const developers = ['sapma', 'kordugum', 'kilit', 'kaynak', 'gerisar', 'kanca', 'beraber', 'cogunluk', 'defter', 'hece', 'arabul'];
 
 const models = [
   ['KAAN_3D_Maket', 'KAAN', '1:72'], ['Hurkus_3D_Maket', 'HÜRKUŞ-II', '1:72'], ['ATAK_3D_Maket', 'T129 ATAK', '1:72'],
@@ -93,6 +98,7 @@ const models = [
 
 const words = {
   tr: {
+    notice: 'Yazılımlar, maketler ve belgeler hata içerebilir. Önemli işlemlerden önce sonuçları doğrulayın ve verilerinizi yedekleyin. Hatalı hesaplama, eksik veya yanlış sonuç, veri kaybı, kullanım hatası ya da bu içeriklerin kullanımından doğabilecek diğer zararlar için yürürlükteki hukukun izin verdiği ölçüde hiçbir sorumluluk kabul etmiyorum.', disclaimer: 'Sorumluluk reddi',
     title: 'Ders programı, e-Fatura, 3D baskı: ücretsiz programlar ve maketler',
     description: 'Tarayıcıda açılan ücretsiz programlar: okul ders programı, e-Fatura XML görüntüleyici, STL kontrolü. KAAN, ALTAY, TB2 ve başka 3D baskı maketleri.',
     heading: 'Ne yapacaksın?', lead: 'Cümleni bul, programı aç. Hepsi ücretsiz, üyelik istemez.',
@@ -101,6 +107,7 @@ const words = {
     developers: 'Kod yazıyorum.', other: 'English', otherLang: 'en', otherUrl: 'en/', skip: 'İçeriğe geç',
   },
   en: {
+    notice: 'Software, models and documentation may contain errors. Verify results and back up your data before important operations. To the extent permitted by applicable law, I accept no liability for calculation errors, incomplete or incorrect results, data loss, user mistakes or other damage arising from use of this material.', disclaimer: 'Disclaimer',
     title: 'Regex, Postgres, git and Python tools, plus 3D-printable models',
     description: 'Free open source tools: find regexes that hang, see what a Postgres migration locks, merge git conflicts by structure, rewind Python programs. Plus 3D-printable scale models.',
     heading: 'What are you stuck on?', lead: 'Find your sentence, open the tool. All free, no sign-up. Most of the pages are still in Turkish.',
@@ -143,7 +150,7 @@ ${developers.map((id) => row(id, 3, false)).join('\n')}
 ${models.map(([repo, name, scale]) => `        <li><a href="${code(repo)}"><img src="${up}resim/${repo}.webp" alt="${name} ${scale && `${scale} `}${w.model}" width="720" height="450" loading="lazy"><span>${name}</span>${scale && ` <span class="olcek">${scale}</span>`}</a></li>`).join('\n')}
       </ul>
     </section>`;
-  const order = lang === 'tr' ? [forEveryone, forPrinters, forDevelopers] : [forDevelopers, forPrinters, forEveryone];
+  const order = lang === 'tr' ? [forEveryone, forDevelopers, forPrinters] : [forDevelopers, forEveryone, forPrinters];
   return `<!doctype html>
 <html lang="${lang}">
   <head>
@@ -170,10 +177,12 @@ ${models.map(([repo, name, scale]) => `        <li><a href="${code(repo)}"><img 
       <p><a href="https://github.com/${owner}">${owner}</a> <a href="${w.otherUrl}" lang="${w.otherLang}" hreflang="${w.otherLang}">${w.other}</a></p>
       <h1>${w.heading}</h1>
       <p class="giris">${w.lead}</p>
+      <a href="#uyari">${w.disclaimer}</a>
     </header>
     <main id="icerik">
 ${order.join('\n')}
     </main>
+    <footer id="uyari"><h2>${w.disclaimer}</h2><p>${w.notice}</p></footer>
   </body>
 </html>
 `;
