@@ -1,0 +1,191 @@
+import { mkdirSync, writeFileSync } from 'node:fs';
+
+const owner = 'osmantugraseker35-lab';
+const site = `https://${owner}.github.io/`;
+const code = (repo) => `https://github.com/${owner}/${repo}`;
+
+const programs = {
+  cizelge: {
+    name: 'çizelge', color: '#1f4d3a',
+    tr: ['Okulun ders programını yapacağım.', 'Okulun türünü ve şube sayısını seç, dersler haftalık saatleriyle gelsin. Programı sayfa yapar, sen elle düzeltir, sınıf sınıf ya da öğretmen öğretmen resim olarak indirirsin.'],
+    en: ['I have to make the school timetable.', 'Pick the kind of school and the number of classes. The page builds the timetable, you move lessons by hand and save each class or teacher as a picture. In Turkish.'],
+  },
+  suret: {
+    name: 'suret', color: '#7a1f2b',
+    tr: ['e-Fatura geldi, XML’i açamıyorum.', 'Dosyayı sayfaya bırak, faturayı olduğu gibi gör. Toplamları, vergi numarasını, IBAN’ı ve imzayı denetler, birden çok faturayı Excel’e aktarır. Dosya bilgisayarından çıkmaz.'],
+    en: ['I got a Turkish e-invoice and cannot open the XML.', 'Drop the file to see the invoice. It checks totals, tax number, IBAN and signature, and exports several invoices to Excel. Nothing is uploaded.'],
+  },
+  flowchartmaker: {
+    name: 'flowchartmaker', color: '#1f3335', download: true,
+    tr: ['Akış şeması ödevim var.', 'Şemayı çiz, adım adım çalıştır, değişkenlerin nasıl değiştiğini gör. Windows, Linux ve Android için.'],
+    en: ['I have flowchart homework.', 'Draw the chart, run it step by step and watch the variables change. For Windows, Linux and Android.'],
+  },
+  'baski-kontrol': {
+    name: 'baski-kontrol', color: '#33403d',
+    tr: ['Bu STL düzgün basılır mı?', 'Modeli bırak, ince duvarı, destek isteyen yeri, açık kenarı ve tablaya sığıp sığmadığını göstersin. Kaç gram filament gideceğini de hesaplar.'],
+    en: ['Will this STL print properly?', 'Drop the model to see thin walls, overhangs, open edges and whether it fits the bed. It also estimates filament weight and cost.'],
+  },
+  beraber: {
+    name: 'beraber', color: '#5a3a16',
+    tr: ['Aynı yazıyı birlikte yazacağız.', 'Bağlantıyı gönder, birlikte yazın. İnternet kopsa da yazmaya devam edilir, geri gelince herkesin yazdığı birleşir.'],
+    en: ['We want to write the same text together.', 'Share a link and type together. Keep typing when the connection drops, everything merges when it comes back.'],
+  },
+  kordugum: {
+    name: 'kördüğüm', color: '#23315e',
+    tr: ['Bir metin sunucuyu kilitledi, hangi regex yüzünden?', 'Kilitlenen regexi ve onu kilitleyen metni bulur, aynı eşleştiğini kanıtladığı hızlı karşılığını yazar. Komut satırı ve ESLint kuralı var.'],
+    en: ['One string hung my server. Which regex did it?', 'Finds the regex and the string that hangs it, then writes a fast one proven to match the same way. Command line and ESLint rule included.'],
+  },
+  kilit: {
+    name: 'kilit', color: '#17455c',
+    tr: ['Bu taşıma canlıdaki tabloyu kilitler mi?', 'SQL’i gömülü bir Postgres’te çalıştırır, hangi tablonun ne zamana kadar okunamadığını ya da yazılamadığını gösterir.'],
+    en: ['Will this migration lock a live table?', 'Runs your SQL in an embedded Postgres and shows which tables cannot be read or written, and until when.'],
+  },
+  kaynak: {
+    name: 'kaynak', color: '#4b2e5e',
+    tr: ['Git çakışma diyor ama farklı yerleri değiştirdik.', 'Satırlara değil kodun yapısına bakarak birleştirir. Dokuz dil tanır, git merge sırasında kendiliğinden çalışır.'],
+    en: ['Git says conflict, but we changed different things.', 'Merges by the structure of the code instead of its lines. Knows nine languages and runs inside git merge.'],
+  },
+  gerisar: {
+    name: 'gerisar', color: '#1d4a63',
+    tr: ['Bu değişken ne zaman bozuldu?', 'Python programını satır satır kaydeder, ileri geri sardırır. Değişkene tıklayınca onu değiştiren satırları sıralar.'],
+    en: ['When did this variable go wrong?', 'Records a Python program line by line and lets you scrub back and forth. Click a variable to list every line that changed it.'],
+  },
+  kanca: {
+    name: 'kanca', color: '#5b2c00', download: true,
+    tr: ['Karşı taraf kapalıyken webhook’lar kayboluyor.', 'Olayı diske yazar, imzalar, alıcı açılana kadar yeniden dener. Rust ile yazılmış tek dosya, geçmişi panelde.'],
+    en: ['Webhooks vanish when the other side is down.', 'Writes each event to disk, signs it and retries until the receiver is back. One Rust binary with a web panel.'],
+  },
+  cogunluk: {
+    name: 'çoğunluk', color: '#26443a',
+    tr: ['Raft’ta lider çökünce ne oluyor?', 'Beş sunuculu bir kümeyi tarayıcıda boz: sunucu kapat, hat kes, sonra zamanı geri sar.'],
+    en: ['What happens in Raft when the leader dies?', 'Break a five-server cluster in the browser: stop servers, cut links, then rewind time.'],
+  },
+  defter: {
+    name: 'defter', color: '#4a1420',
+    tr: ['SQL denemek istiyorum, kurmadan.', 'Tablo aç, CSV yükle, SQL ile sor. Arkasında Python’la sıfırdan yazılmış bir veritabanı var.'],
+    en: ['I want to try SQL without installing anything.', 'Create a table, load a CSV, query it. Behind it is a database written from scratch in Python.'],
+  },
+  hece: {
+    name: 'hece', color: '#7b2d12',
+    tr: ['Türkçe komutlarla program yazılır mı?', 'Türkçe sözdizimli, türleri denetlenen bir dil. Rust ile yazılmış derleyicisi tarayıcıda çalışır.'],
+    en: ['Can you program with Turkish keywords?', 'A statically typed language with Turkish syntax. Its Rust compiler runs in the browser and emits WebAssembly.'],
+  },
+  arabul: {
+    name: 'arabul', color: '#1c2a52',
+    tr: ['Kelime ek alınca arama bulamıyor.', '“Kitaplarımızdan” yazınca “kitabı” geçen sayfayı da bulur. Kendi Word, epub ve altyazı dosyalarında da arar.'],
+    en: ['Search misses Turkish words with suffixes.', 'Finds a page that says “kitabı” when you type “kitaplarımızdan”. No server needed.'],
+  },
+};
+const everyone = ['cizelge', 'suret', 'flowchartmaker', 'baski-kontrol', 'beraber'];
+const developers = ['kordugum', 'kilit', 'kaynak', 'gerisar', 'kanca', 'cogunluk', 'defter', 'hece', 'arabul'];
+
+const models = [
+  ['KAAN_3D_Maket', 'KAAN', '1:72'], ['Hurkus_3D_Maket', 'HÜRKUŞ-II', '1:72'], ['ATAK_3D_Maket', 'T129 ATAK', '1:72'],
+  ['gokbey3dbaski', 'Gökbey', '1:100'], ['Akinci_3D_Maket', 'AKINCI', '1:100'], ['TB2_3D_Maket', 'TB2', '1:70'],
+  ['TB3_3D_Maket', 'TB3', '1:72'], ['ANKA_3D_Maket', 'ANKA-S', '1:100'], ['Aksungur_3D_Maket', 'AKSUNGUR', '1:144'],
+  ['Altay_3D_Maket', 'ALTAY', '1:72'], ['Firtina_3D_Maket', 'T-155 Fırtına', '1:50'], ['KORKUT_3D_Maket', 'KORKUT', '1:50'],
+  ['KAPLAN_STA_3D_Maket', 'KAPLAN STA', '1:36'], ['Pars_Izci_3D_Maket', 'PARS İZCİ', '1:72'], ['ZAHA_3D_Maket', 'ZAHA', '1:72'],
+  ['Kirpi_II_3D_Maket', 'KİRPİ II', '1:50'], ['Ejder_Yalcin_3D_Maket', 'Ejder Yalçın', '1:36'], ['HISAR_A_3D_Maket', 'HİSAR A+', '1:72'],
+  ['SIPER_3D_Maket', 'SİPER', '1:72'], ['yildirimhan3dbaski', 'Yıldırımhan', ''], ['TCG_Anadolu_3D_Maket', 'TCG Anadolu', '1:1000'],
+  ['TCG_Istanbul_3D_Maket', 'TCG İstanbul', '1:600'], ['TCG_Pirireis_3D_Maket', 'TCG Pirireis', '1:350'], ['TCG_Ufuk_3D_Maket', 'TCG Ufuk', '1:569'],
+  ['Sancar_SIDA_3D_Maket', 'SANCAR', '1:75'],
+];
+
+const words = {
+  tr: {
+    title: 'Ders programı, e-Fatura, 3D baskı: ücretsiz programlar ve maketler',
+    description: 'Tarayıcıda açılan ücretsiz programlar: okul ders programı, e-Fatura XML görüntüleyici, STL kontrolü. KAAN, ALTAY, TB2 ve başka 3D baskı maketleri.',
+    heading: 'Ne yapacaksın?', lead: 'Cümleni bul, programı aç. Hepsi ücretsiz, üyelik istemez.',
+    open: 'Aç', download: 'İndir', source: 'Kaynak kodu', shot: 'ekran görüntüsü',
+    models: 'Maket basacağım.', modelsLead: 'Türkiye’de yapılan araçların ölçekli maketleri. Baskı dosyaları ve montajı depolarında. Resmî değildir, hobi projesidir.', model: '3D baskı maketi',
+    developers: 'Kod yazıyorum.', other: 'English', otherLang: 'en', otherUrl: 'en/', skip: 'İçeriğe geç',
+  },
+  en: {
+    title: 'Regex, Postgres, git and Python tools, plus 3D-printable models',
+    description: 'Free open source tools: find regexes that hang, see what a Postgres migration locks, merge git conflicts by structure, rewind Python programs. Plus 3D-printable scale models.',
+    heading: 'What are you stuck on?', lead: 'Find your sentence, open the tool. All free, no sign-up. Most of the pages are still in Turkish.',
+    open: 'Open', download: 'Download', source: 'Source code', shot: 'screenshot',
+    models: 'I want to print a model.', modelsLead: 'Scale models of vehicles made in Turkey. Print files and assembly steps are in each repository. Unofficial fan projects.', model: '3D-printable model',
+    developers: 'I write code.', everyone: 'I need to get something done.', other: 'Türkçe', otherLang: 'tr', otherUrl: '../', skip: 'Skip to content',
+  },
+};
+
+const escape = (text) => text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+
+function page(lang) {
+  const w = words[lang];
+  const up = lang === 'tr' ? '' : '../';
+  const url = lang === 'tr' ? site : `${site}en/`;
+  const row = (id, level, big) => {
+    const p = programs[id];
+    const [sentence, text] = p[lang];
+    const main = p.download ? `${code(id)}${id === 'kanca' ? '/releases/latest' : '#readme'}` : `${site}${id}/`;
+    return `      <article class="${big ? 'genis' : 'satir'}" style="--renk: ${p.color}">
+        <div class="yazi">
+          <h${level}><a href="${main}">${escape(sentence)}</a></h${level}>
+          <p><b>${p.name}.</b> ${escape(text)}</p>
+          <p class="git"><a class="ac" href="${main}">${p.download ? w.download : w.open}<span class="gizli">: ${p.name}</span></a> <a href="${code(id)}">${w.source}<span class="gizli">: ${p.name}</span></a></p>
+        </div>
+        <img src="${up}resim/${id}.webp" alt="${p.name} ${w.shot}" width="1280" height="800"${id === 'cizelge' && lang === 'tr' ? '' : ' loading="lazy"'}>
+      </article>`;
+  };
+  const forEveryone = `    <section${lang === 'en' ? ' aria-labelledby="herkes"' : ''}>
+${lang === 'en' ? `      <h2 id="herkes" class="ara">${w.everyone}</h2>\n` : ''}${everyone.map((id) => row(id, lang === 'en' ? 3 : 2, true)).join('\n')}
+    </section>`;
+  const forDevelopers = `    <section aria-labelledby="kod">
+      <h2 id="kod" class="ara">${w.developers}</h2>
+${developers.map((id) => row(id, 3, false)).join('\n')}
+    </section>`;
+  const forPrinters = `    <section aria-labelledby="maket" class="maketler">
+      <h2 id="maket">${w.models}</h2>
+      <p>${w.modelsLead}</p>
+      <ul>
+${models.map(([repo, name, scale]) => `        <li><a href="${code(repo)}"><img src="${up}resim/${repo}.webp" alt="${name} ${scale && `${scale} `}${w.model}" width="720" height="450" loading="lazy"><span>${name}</span>${scale && ` <span class="olcek">${scale}</span>`}</a></li>`).join('\n')}
+      </ul>
+    </section>`;
+  const order = lang === 'tr' ? [forEveryone, forPrinters, forDevelopers] : [forDevelopers, forPrinters, forEveryone];
+  return `<!doctype html>
+<html lang="${lang}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${w.title}</title>
+    <meta name="description" content="${w.description}">
+    <link rel="canonical" href="${url}">
+    <link rel="alternate" hreflang="tr" href="${site}">
+    <link rel="alternate" hreflang="en" href="${site}en/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="${w.title}">
+    <meta property="og:description" content="${w.description}">
+    <meta property="og:url" content="${url}">
+    <meta property="og:image" content="${site}resim/paylasim.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f4d3a'/%3E%3Cpath d='M9 12a7 7 0 1 1 9 7v3m0 3v3' stroke='%23fff' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+    <link rel="preload" href="${up}yazi/sofia-sans-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="${up}sayfa.css">
+  </head>
+  <body>
+    <a class="atla" href="#icerik">${w.skip}</a>
+    <header>
+      <p><a href="https://github.com/${owner}">${owner}</a> <a href="${w.otherUrl}" lang="${w.otherLang}" hreflang="${w.otherLang}">${w.other}</a></p>
+      <h1>${w.heading}</h1>
+      <p class="giris">${w.lead}</p>
+    </header>
+    <main id="icerik">
+${order.join('\n')}
+    </main>
+  </body>
+</html>
+`;
+}
+
+mkdirSync('en', { recursive: true });
+writeFileSync('index.html', page('tr'));
+writeFileSync('en/index.html', page('en'));
+const live = Object.keys(programs).filter((id) => !programs[id].download);
+writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${[site, `${site}en/`, ...live.map((id) => `${site}${id}/`)].map((url) => `  <url><loc>${url}</loc></url>`).join('\n')}
+</urlset>
+`);
+writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site}sitemap.xml\n`);
