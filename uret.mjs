@@ -31,7 +31,7 @@ const programs = {
     en: ['I want a shared text editor on my own server.', 'Several people type in one text, keep going offline and merge when they reconnect. The page simulates three people in one browser. To write with others, run the server.'],
   },
   kordugum: {
-    name: 'kördüğüm', color: '#23315e',
+    name: 'kördüğüm', color: '#23315e', english: 'en/',
     tr: ['Bir metin sunucuyu kilitledi, hangi regex yüzünden?', 'Kilitlenen regexi ve onu kilitleyen metni bulur, aynı eşleştiğini kanıtladığı hızlı karşılığını yazar. Komut satırı ve ESLint kuralı var.'],
     en: ['One string hung my server. Which regex did it?', 'Finds the regex and the string that hangs it, then writes a fast one proven to match the same way. Command line and ESLint rule included.'],
   },
@@ -119,7 +119,7 @@ function page(lang) {
   const row = (id, level, big) => {
     const p = programs[id];
     const [sentence, text] = p[lang];
-    const main = p.download ? `${code(id)}${id === 'kanca' ? '/releases/latest' : '#readme'}` : `${site}${id}/`;
+    const main = p.download ? `${code(id)}${id === 'kanca' ? '/releases/latest' : '#readme'}` : `${site}${id}/${(lang === 'en' && p.english) || ''}`;
     return `      <article class="${big ? 'genis' : 'satir'}" style="--renk: ${p.color}">
         <div class="yazi">
           <h${level}><a href="${main}">${escape(sentence)}</a></h${level}>
@@ -185,7 +185,7 @@ writeFileSync('en/index.html', page('en'));
 const live = Object.keys(programs).filter((id) => !programs[id].download);
 writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[site, `${site}en/`, ...live.map((id) => `${site}${id}/`)].map((url) => `  <url><loc>${url}</loc></url>`).join('\n')}
+${[site, `${site}en/`, ...live.flatMap((id) => [`${site}${id}/`, ...(programs[id].english ? [`${site}${id}/${programs[id].english}`] : [])])].map((url) => `  <url><loc>${url}</loc></url>`).join('\n')}
 </urlset>
 `);
 writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site}sitemap.xml\n`);
