@@ -5,12 +5,13 @@ import { sahneler } from './sahneler.mjs';
 const owner = 'osmantugraseker35-lab';
 const site = `https://${owner}.github.io/`;
 const code = (repo) => `https://github.com/${owner}/${repo}`;
-// atolye sürümü yayımlanınca true yap.
-const launcher = { published: false, url: `${code('atolye')}/releases/latest/download/atolye.exe` };
+// Sayfa, atolye.exe indirilebilir olmadan gönderilmez.
+const launcher = { published: true, url: `${code('atolye')}/releases/latest/download/atolye.exe` };
 
 const programs = {
   cizelge: {
     name: 'çizelge', color: '#1f4d3a',
+    indir: `${code('cizelge')}/releases/latest/download/cizelge.exe`,
     kisa: { tr: 'ders programı', en: 'timetable' },
     tr: ['Okulun ders programını yapacağım.', 'Okulun türünü ve şube sayısını seç, dersler haftalık saatleriyle gelsin. Programı sayfa yapar, sen elle düzeltir, sınıf sınıf ya da öğretmen öğretmen resim olarak indirirsin.'],
     en: ['I have to make the school timetable.', 'Pick the kind of school and the number of classes. The page builds the timetable, you move lessons by hand and save each class or teacher as a picture. In Turkish.'],
@@ -23,6 +24,7 @@ const programs = {
   },
   flowchartmaker: {
     name: 'flowchartmaker', color: '#1f3335', download: true,
+    indir: `${code('flowchartmaker')}/releases/latest/download/flowchartmakerots.exe`,
     kisa: { tr: 'akış şeması', en: 'flowcharts' },
     tr: ['Akış şeması ödevim var.', 'Şemayı çiz, adım adım çalıştır, değişkenlerin nasıl değiştiğini gör. Windows ve Linux için.'],
     en: ['I have flowchart homework.', 'Draw the chart, run it step by step and watch the variables change. For Windows and Linux.'],
@@ -130,7 +132,7 @@ const words = {
     title: 'Ders programı, e-Fatura, 3D baskı: ücretsiz programlar ve maketler',
     description: 'Tarayıcıda açılan ücretsiz programlar: okul ders programı, e-Fatura XML görüntüleyici, STL kontrolü. KAAN, ALTAY, TB2 ve başka 3D baskı maketleri.',
     heading: 'Ne yapacaksın?', lead: 'Cümleni bul, programı aç. Hepsi ücretsiz, üyelik istemez.',
-    open: 'Aç', download: 'İndir', app: 'Windows uygulamasını indir', windows: 'Windows için indir', others: 'Diğer sistemler', launcher: 'atölye bu programları tek pencereden indirip çalıştırır.', board: 'Projeler', source: 'Kaynak kodu', shot: 'ekran görüntüsü',
+    open: 'Aç', download: 'İndir', app: 'Windows uygulamasını indir', windows: 'Windows için indir', others: 'Diğer sistemler', launcher: 'atölye, yayımlanan programlarımı tek pencereden indirir, açar, günceller ve kaldırır. Dosya imzasız olduğu için Windows ilk açılışta uyarır.', board: 'Projeler', source: 'Kaynak kodu', shot: 'ekran görüntüsü',
     models: 'Maket basacağım.', modelsLead: 'Türkiye’de yapılan araçların ölçekli maketleri. Baskı dosyaları ve montajı depolarında. Resmî değildir, hobi projesidir.', model: '3D baskı maketi',
     developers: 'Kod yazıyorum.', other: 'English', otherLang: 'en', otherUrl: 'en/', skip: 'İçeriğe geç', dark: 'Koyu tema', light: 'Açık tema',
   },
@@ -139,7 +141,7 @@ const words = {
     title: 'Regex, Postgres, git and Python tools, plus 3D-printable models',
     description: 'Free open source tools: find regexes that hang, see what a Postgres migration locks, merge git conflicts by structure, rewind Python programs. Plus 3D-printable scale models.',
     heading: 'What are you stuck on?', lead: 'Find your sentence, open the tool. All free, no sign-up. Most of the pages are still in Turkish.',
-    open: 'Open', download: 'Download', app: 'Download the Windows app', windows: 'Download for Windows', others: 'Other systems', launcher: 'atölye downloads and runs these tools from one window.', board: 'Projects', source: 'Source code', shot: 'screenshot',
+    open: 'Open', download: 'Download', app: 'Download the Windows app', windows: 'Download for Windows', others: 'Other systems', launcher: 'atölye downloads, opens, updates and removes my released tools from one window. The file is unsigned, so Windows warns on first run.', board: 'Projects', source: 'Source code', shot: 'screenshot',
     models: 'I want to print a model.', modelsLead: 'Scale models of vehicles made in Turkey. Print files and assembly steps are in each repository. Unofficial fan projects.', model: '3D-printable model',
     developers: 'I write code.', everyone: 'I need to get something done.', other: 'Türkçe', otherLang: 'tr', otherUrl: '../', skip: 'Skip to content', dark: 'Dark theme', light: 'Light theme',
   },
@@ -237,7 +239,7 @@ ${models.slice(from, to).map(([repo, name, scale]) => `        <li><a href="${co
       <p><a href="https://github.com/${owner}">${owner}</a> <span><button type="button" class="tema" data-koyu="${w.dark}" data-acik="${w.light}" hidden></button> <a href="${w.otherUrl}" lang="${w.otherLang}" hreflang="${w.otherLang}">${w.other}</a></span></p>
       <h1>${w.heading}</h1>
       <p class="giris">${w.lead}</p>${launcher.published ? `
-      <p class="baslatici"><a href="${launcher.url}">${w.app}</a> <span>${w.launcher}</span></p>` : ''}
+      <p class="baslatici"><a href="${launcher.url}">${w.app}</a> <span>${w.launcher}</span> <a class="kaynak" href="${code('atolye')}">${w.source}<span class="gizli">: atölye</span></a></p>` : ''}
       <nav aria-label="${w.board}">
         <ul class="tabela">
 ${board}

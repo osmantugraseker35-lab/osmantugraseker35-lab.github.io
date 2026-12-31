@@ -52,6 +52,8 @@ article h2 a:hover, article h3 a:hover { text-decoration: underline; text-decora
 .baslatici { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.5rem; }
 .baslatici a { padding: .75rem 1.5rem; background: var(--murekkep); color: var(--zemin); font-weight: 700; text-decoration: none; }
 .baslatici a:hover { text-decoration: underline; }
+.baslatici span { max-width: 34em; }
+.baslatici .kaynak { padding-inline: 0; background: none; color: inherit; font-weight: 400; text-decoration: underline; }
 .maketler { padding: clamp(3rem, 8vw, 7rem) var(--kenar) clamp(2rem, 5vw, 4rem); max-width: calc(108rem + 2 * var(--kenar)); margin: 0 auto; }
 .maketler h2 { font-size: clamp(2.5rem, 7vw, 6rem); }
 .maketler > p { margin-top: 1rem; max-width: 44em; }
