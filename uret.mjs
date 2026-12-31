@@ -24,8 +24,8 @@ const programs = {
   flowchartmaker: {
     name: 'flowchartmaker', color: '#1f3335', download: true,
     kisa: { tr: 'akış şeması', en: 'flowcharts' },
-    tr: ['Akış şeması ödevim var.', 'Şemayı çiz, adım adım çalıştır, değişkenlerin nasıl değiştiğini gör. Windows, Linux ve Android için.'],
-    en: ['I have flowchart homework.', 'Draw the chart, run it step by step and watch the variables change. For Windows, Linux and Android.'],
+    tr: ['Akış şeması ödevim var.', 'Şemayı çiz, adım adım çalıştır, değişkenlerin nasıl değiştiğini gör. Windows ve Linux için.'],
+    en: ['I have flowchart homework.', 'Draw the chart, run it step by step and watch the variables change. For Windows and Linux.'],
   },
   'baski-kontrol': {
     name: 'baski-kontrol', color: '#33403d',
@@ -237,7 +237,7 @@ ${models.slice(from, to).map(([repo, name, scale]) => `        <li><a href="${co
       <p><a href="https://github.com/${owner}">${owner}</a> <span><button type="button" class="tema" data-koyu="${w.dark}" data-acik="${w.light}" hidden></button> <a href="${w.otherUrl}" lang="${w.otherLang}" hreflang="${w.otherLang}">${w.other}</a></span></p>
       <h1>${w.heading}</h1>
       <p class="giris">${w.lead}</p>${launcher.published ? `
-      <p class="indir"><a href="${launcher.url}">${w.app}</a> <span>${w.launcher}</span></p>` : ''}
+      <p class="baslatici"><a href="${launcher.url}">${w.app}</a> <span>${w.launcher}</span></p>` : ''}
       <nav aria-label="${w.board}">
         <ul class="tabela">
 ${board}
