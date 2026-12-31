@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { sahneler } from './sahneler.mjs';
 
 const owner = 'osmantugraseker35-lab';
@@ -130,7 +130,7 @@ const words = {
     title: 'Ders programı, e-Fatura, 3D baskı: ücretsiz programlar ve maketler',
     description: 'Tarayıcıda açılan ücretsiz programlar: okul ders programı, e-Fatura XML görüntüleyici, STL kontrolü. KAAN, ALTAY, TB2 ve başka 3D baskı maketleri.',
     heading: 'Ne yapacaksın?', lead: 'Cümleni bul, programı aç. Hepsi ücretsiz, üyelik istemez.',
-    open: 'Aç', download: 'İndir', app: 'Windows uygulamasını indir', windows: 'Windows için indir', others: 'Diğer sistemler', launcher: 'atölye, yayımlanan programlarımı tek pencereden indirir, açar, günceller ve kaldırır. Dosya imzasız olduğu için Windows ilk açılışta uyarır.', board: 'Projeler', source: 'Kaynak kodu', shot: 'ekran görüntüsü',
+    open: 'Aç', download: 'İndir', app: 'Windows uygulamasını indir', windows: 'Windows için indir', others: 'Diğer sistemler', launcher: 'atölye, yayımlanan programlarımı tek pencereden indirir, açar, günceller ve kaldırır. Dosya imzasız olduğu için Windows ilk açılışta uyarır.', board: 'Projeler', source: 'Kaynak kodu',
     models: 'Maket basacağım.', modelsLead: 'Türkiye’de yapılan araçların ölçekli maketleri. Baskı dosyaları ve montajı depolarında. Resmî değildir, hobi projesidir.', model: '3D baskı maketi',
     developers: 'Kod yazıyorum.', other: 'English', otherLang: 'en', otherUrl: '../', skip: 'İçeriğe geç', dark: 'Koyu tema', light: 'Açık tema',
   },
@@ -139,7 +139,7 @@ const words = {
     title: 'Regex, Postgres, git and Python tools, plus 3D-printable models',
     description: 'Free open source tools: find regexes that hang, see what a Postgres migration locks, merge git conflicts by structure, rewind Python programs. Plus 3D-printable scale models.',
     heading: 'What are you stuck on?', lead: 'Find your sentence, open the tool. All free, no sign-up.',
-    open: 'Open', download: 'Download', app: 'Download the Windows app', windows: 'Download for Windows', others: 'Other systems', launcher: 'Project Launcher downloads, opens, updates and removes my released tools from one window. The file is unsigned, so Windows warns on first run.', board: 'Projects', source: 'Source code', shot: 'screenshot',
+    open: 'Open', download: 'Download', app: 'Download the Windows app', windows: 'Download for Windows', others: 'Other systems', launcher: 'Project Launcher downloads, opens, updates and removes my released tools from one window. The file is unsigned, so Windows warns on first run.', board: 'Projects', source: 'Source code',
     models: 'I want to print a model.', modelsLead: 'Scale models of vehicles made in Turkey. Print files and assembly steps are in each repository. Unofficial fan projects.', model: '3D-printable model',
     developers: 'I write code.', everyone: 'I need to get something done.', other: 'Türkçe', otherLang: 'tr', otherUrl: 'tr/', skip: 'Skip to content', dark: 'Dark theme', light: 'Light theme',
   },
@@ -155,6 +155,31 @@ const css = text('sayfa.css').replace(/url\((yazi\/[^)?]+)(\?v=\w+)?\)/g, (_, fi
 });
 writeFileSync('sayfa.css', css);
 const asset = { css: `sayfa.css?v=${digest(css)}`, js: `hareket.js?v=${digest(text('hareket.js'))}`, font: fonts['yazi/sofia-sans-condensed-latin-wght-normal.woff2'] };
+
+// Görüntünün dile özel kopyası yoksa ortak dosya (<id>.webp) kullanılır.
+const shot = (id, lang) => {
+  const own = `resim/${id}.${lang}.webp`;
+  const file = existsSync(own) ? own : `resim/${id}.webp`;
+  return `${file}?v=${digest(readFileSync(file))}`;
+};
+
+const shots = {
+  cizelge: ['Örnek okulun hazır ders programı: öğretmenler satırda, günler ve ders saatleri sütunda', 'A finished timetable for a sample school, with teachers as rows and lesson hours as columns. The labels in the picture are in Turkish'],
+  suret: ['Örnek e-Arşiv faturası açık, IBAN’ı değiştirildiği için “imza geçersiz” damgası basılmış', 'A sample Turkish e-invoice with a “signature invalid” stamp because its IBAN was altered'],
+  flowchartmaker: ['Tek mi çift mi şeması çalışırken: sıradaki kutu işaretli, sağda sayı isteniyor', 'An odd-or-even flowchart running: the current box is highlighted and the panel asks for a number'],
+  'baski-kontrol': ['ALTAY kulesi modeli tablada, ince duvar ve çıkıntı uyarıları solda', 'The ALTAY turret model on the print bed with thin wall and overhang warnings'],
+  sapma: ['İki JSON yanıtı yan yana, altında eklenen, silinen ve türü değişen alanlar', 'Two JSON responses side by side with added, removed and retyped fields listed below'],
+  kordugum: ['Bir regexi 56 karakterin bir saniye kilitlediğini gösteren sonuç ve düğümün çizimi', 'A result saying 56 characters hang this regex for a second, with a diagram of the backtracking'],
+  kilit: ['Bir Postgres taşımasının komut komut hangi tabloyu okumaya ve yazmaya kapattığı', 'A Postgres migration, statement by statement, showing which table it blocks for reads and writes'],
+  kaynak: ['Aynı dosyanın üç sürümü yan yana: bizim, ortak ata ve onların değişikliği', 'Three versions of one file side by side: ours, base and theirs'],
+  gerisar: ['Bir Python programının kaydı: hata veren satır, değişkenlerin değerleri ve zaman çizgisi', 'A recorded Python run: the failing line, variable values and a timeline'],
+  kanca: ['Teslim listesi: gönderilen olaylar ve yeniden denenecek olanlar', 'A list of webhook deliveries, some sent and some waiting for retry. The labels in the picture are in Turkish'],
+  beraber: ['Ayşe, Berk ve Ceren adlı üç örnek yazarın metinleri birleşmiş ve aynı', 'Three sample writers whose texts have merged and match'],
+  cogunluk: ['Beş sunuculu kümede seçilmiş lider ve aralarında giden iletiler', 'A five-server cluster with an elected leader and messages moving between nodes'],
+  defter: ['Üç tabloluk kitaplık veritabanı ve geri gelmeyen kitapları soran SQL sorgusu', 'A three-table library database and an SQL query for books not yet returned'],
+  hece: ['Kelimeleri hecelerine ayıran Türkçe sözdizimli program ve çıktısı', 'A program with Turkish keywords that splits words into syllables, and its output. The labels in the picture are in Turkish'],
+  arabul: ['“kanatlarımızdakilerden” araması kök ve eklerine ayrılmış, altında bulunan sayfalar', 'A search for a heavily suffixed Turkish word, split into root and suffixes, with matching pages'],
+};
 
 const escape = (text) => text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
@@ -185,7 +210,7 @@ function page(lang) {
           <p class="git">${buttons}</p>
         </div>
         <div class="sahne"><svg viewBox="0 0 360 200" width="360" height="200" fill="none" stroke="currentColor" stroke-width=".7" role="img" aria-label="${escape(lang === 'tr' ? altTr : altEn)}">${draw(lang === 'tr')}</svg></div>
-        <img src="${up}resim/${id}.webp" alt="${name} ${w.shot}" width="1280" height="800"${id === 'cizelge' && lang === 'tr' ? '' : ' loading="lazy"'}>
+        <img src="${up}${shot(id, lang)}" alt="${escape(shots[id][lang === 'tr' ? 0 : 1])}" width="1280" height="800"${id === 'cizelge' && lang === 'tr' ? '' : ' loading="lazy"'}>
       </article>`;
   };
   const forEveryone = `    <section${lang === 'en' ? ' aria-labelledby="herkes"' : ''}>
