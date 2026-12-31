@@ -12,8 +12,8 @@ const programs = {
   },
   suret: {
     name: 'suret', color: '#7a1f2b',
-    tr: ['e-Fatura geldi, XML’i açamıyorum.', 'Dosyayı sayfaya bırak, faturayı olduğu gibi gör. Toplamları, vergi numarasını, IBAN’ı ve imzayı denetler, birden çok faturayı Excel’e aktarır. Dosya bilgisayarından çıkmaz.'],
-    en: ['I got a Turkish e-invoice and cannot open the XML.', 'Drop the file to see the invoice. It checks totals, tax number, IBAN and signature, and exports several invoices to Excel. Nothing is uploaded.'],
+    tr: ['e-Fatura geldi, XML’i açamıyorum.', 'Dosyayı sayfaya bırak, faturayı olduğu gibi gör. Toplamları ve imzayı denetler. Seçtiğin güvenilir kök ve iptal listeleriyle sertifika zincirini kontrol eder. Excel’e aktarır. Dosya bilgisayarından çıkmaz.'],
+    en: ['I got a Turkish e-invoice and cannot open the XML.', 'Drop the file to see the invoice. Check totals and signatures, validate the chain with your trusted roots and revocation lists, and export to Excel. Nothing is uploaded.'],
   },
   flowchartmaker: {
     name: 'flowchartmaker', color: '#1f3335', download: true,
