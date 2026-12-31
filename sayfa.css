@@ -3,8 +3,9 @@
 @font-face { font-family: Tabela; src: url(yazi/sofia-sans-condensed-latin-wght-normal.woff2?v=299accdd) format("woff2"); font-weight: 1 1000; font-display: swap; }
 @font-face { font-family: Tabela; src: url(yazi/sofia-sans-condensed-latin-ext-wght-normal.woff2?v=314a69e2) format("woff2"); font-weight: 1 1000; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
 
-:root { --kenar: clamp(1.25rem, 5vw, 5rem); --zemin: #ccd2d9; --murekkep: #14191d; --sari: #ffcf3f; color-scheme: light dark; }
-@media (prefers-color-scheme: dark) { :root { --zemin: #171d22; --murekkep: #dde2e7; } }
+:root { --kenar: clamp(1.25rem, 5vw, 5rem); --zemin: light-dark(#ccd2d9, #171d22); --murekkep: light-dark(#14191d, #dde2e7); --sari: #ffcf3f; color-scheme: light dark; }
+:root[data-tema="acik"] { color-scheme: light; }
+:root[data-tema="koyu"] { color-scheme: dark; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--zemin); color: var(--murekkep); font: 1.125rem/1.5 Sofia, sans-serif; }
@@ -18,8 +19,15 @@ a { color: inherit; text-underline-offset: .2em; }
 .atla:focus { left: 1rem; top: 1rem; padding: .75rem 1rem; background: var(--zemin); z-index: 1; }
 
 header { padding: 0 var(--kenar) clamp(2rem, 5vw, 4rem); }
-header > p:first-child { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: clamp(2rem, 7vw, 6rem); }
-header > p:first-child a { padding: 1rem 0; }
+header > p:first-child { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 1rem; margin-bottom: clamp(2rem, 7vw, 6rem); }
+header > p:first-child a, .tema { padding: 1rem 0; }
+header > p:first-child span { display: flex; gap: 1.25rem; margin-left: auto; }
+.tema { border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.tema[hidden] { display: none; }
+@media (max-width: 30rem) {
+  header > p:first-child { font-size: 1rem; column-gap: .5rem; }
+  header > p:first-child span { gap: .75rem; }
+}
 h1 { font-size: clamp(3.5rem, 13vw, 11rem); letter-spacing: -.02em; }
 .giris { margin-top: 1rem; font-size: clamp(1.125rem, 2vw, 1.5rem); }
 

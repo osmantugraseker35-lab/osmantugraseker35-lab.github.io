@@ -132,7 +132,7 @@ const words = {
     heading: 'Ne yapacaksın?', lead: 'Cümleni bul, programı aç. Hepsi ücretsiz, üyelik istemez.',
     open: 'Aç', download: 'İndir', app: 'Windows uygulamasını indir', windows: 'Windows için indir', others: 'Diğer sistemler', launcher: 'atölye bu programları tek pencereden indirip çalıştırır.', board: 'Projeler', source: 'Kaynak kodu', shot: 'ekran görüntüsü',
     models: 'Maket basacağım.', modelsLead: 'Türkiye’de yapılan araçların ölçekli maketleri. Baskı dosyaları ve montajı depolarında. Resmî değildir, hobi projesidir.', model: '3D baskı maketi',
-    developers: 'Kod yazıyorum.', other: 'English', otherLang: 'en', otherUrl: 'en/', skip: 'İçeriğe geç',
+    developers: 'Kod yazıyorum.', other: 'English', otherLang: 'en', otherUrl: 'en/', skip: 'İçeriğe geç', dark: 'Koyu tema', light: 'Açık tema',
   },
   en: {
     notice: 'Software, models and documentation may contain errors. Verify results and back up your data before important operations. To the extent permitted by applicable law, I accept no liability for calculation errors, incomplete or incorrect results, data loss, user mistakes or other damage arising from use of this material.', disclaimer: 'Disclaimer',
@@ -141,7 +141,7 @@ const words = {
     heading: 'What are you stuck on?', lead: 'Find your sentence, open the tool. All free, no sign-up. Most of the pages are still in Turkish.',
     open: 'Open', download: 'Download', app: 'Download the Windows app', windows: 'Download for Windows', others: 'Other systems', launcher: 'atölye downloads and runs these tools from one window.', board: 'Projects', source: 'Source code', shot: 'screenshot',
     models: 'I want to print a model.', modelsLead: 'Scale models of vehicles made in Turkey. Print files and assembly steps are in each repository. Unofficial fan projects.', model: '3D-printable model',
-    developers: 'I write code.', everyone: 'I need to get something done.', other: 'Türkçe', otherLang: 'tr', otherUrl: '../', skip: 'Skip to content',
+    developers: 'I write code.', everyone: 'I need to get something done.', other: 'Türkçe', otherLang: 'tr', otherUrl: '../', skip: 'Skip to content', dark: 'Dark theme', light: 'Light theme',
   },
 };
 
@@ -228,12 +228,13 @@ ${models.slice(from, to).map(([repo, name, scale]) => `        <li><a href="${co
     <link rel="preload" href="${up}${asset.font}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="${up}${asset.css}">
     <meta name="color-scheme" content="light dark">
+    <script>try { const t = localStorage.getItem('tema'); if (t === 'koyu' || t === 'acik') document.documentElement.dataset.tema = t; } catch {}</script>
     <script src="${up}${asset.js}" defer></script>
   </head>
   <body>
     <a class="atla" href="#icerik">${w.skip}</a>
     <header>
-      <p><a href="https://github.com/${owner}">${owner}</a> <a href="${w.otherUrl}" lang="${w.otherLang}" hreflang="${w.otherLang}">${w.other}</a></p>
+      <p><a href="https://github.com/${owner}">${owner}</a> <span><button type="button" class="tema" data-koyu="${w.dark}" data-acik="${w.light}" hidden></button> <a href="${w.otherUrl}" lang="${w.otherLang}" hreflang="${w.otherLang}">${w.other}</a></span></p>
       <h1>${w.heading}</h1>
       <p class="giris">${w.lead}</p>${launcher.published ? `
       <p class="indir"><a href="${launcher.url}">${w.app}</a> <span>${w.launcher}</span></p>` : ''}

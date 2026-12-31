@@ -1,3 +1,25 @@
+// Tema düğmesi: seçim yoksa sistem ayarı geçerli, seçim iki dilde ortak saklanır.
+const dugme = document.querySelector('.tema');
+if (dugme) {
+  const kok = document.documentElement;
+  const sistem = matchMedia('(prefers-color-scheme: dark)');
+  const koyu = () => (kok.dataset.tema ? kok.dataset.tema === 'koyu' : sistem.matches);
+  const yaz = () => { dugme.textContent = dugme.dataset[koyu() ? 'acik' : 'koyu']; };
+  dugme.addEventListener('click', () => {
+    kok.dataset.tema = koyu() ? 'acik' : 'koyu';
+    try { localStorage.setItem('tema', kok.dataset.tema); } catch {}
+    yaz();
+  });
+  sistem.addEventListener('change', yaz);
+  // Geri tuşuyla dönülen sayfa öbür dilde yapılan seçimi de alsın.
+  addEventListener('pageshow', () => {
+    try { const t = localStorage.getItem('tema'); if (t === 'koyu' || t === 'acik') kok.dataset.tema = t; } catch {}
+    yaz();
+  });
+  yaz();
+  dugme.hidden = false;
+}
+
 // Tabela ve çizimler görünür olunca bir kez oynar.
 if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
   const harfler = 'abcçdefgğhıijklmnoöprsştuüvyz';
