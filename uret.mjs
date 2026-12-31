@@ -264,3 +264,30 @@ ${[site, `${site}en/`, ...live.flatMap((id) => [`${site}${id}/`, ...(programs[id
 </urlset>
 `);
 writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site}sitemap.xml\n`);
+
+// Adı değişen depoların eski Pages yolları. Proje eski adla yayındayken bu sayfalar görünmez.
+const moved = {
+  cizelge: 'school-timetable', suret: 'e-invoice-checker', 'baski-kontrol': 'print-check', beraber: 'collab-editor',
+  kaynak: 'structural-merge', arabul: 'static-search', kordugum: 'regex-doctor', 'kordugum/en': 'regex-doctor/en',
+  hece: 'turkish-lang', cogunluk: 'raft-playground', sapma: 'api-diff', gerisar: 'python-rewind',
+  defter: 'pure-python-sql', kilit: 'pg-lock-check',
+};
+for (const [from, to] of Object.entries(moved)) {
+  mkdirSync(from, { recursive: true });
+  writeFileSync(`${from}/index.html`, `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Moved to ${to}</title>
+    <link rel="canonical" href="${site}${to}/">
+    <script>location.replace('/${to}/' + location.search + location.hash);</script>
+    <noscript><meta http-equiv="refresh" content="0; url=/${to}/"></noscript>
+  </head>
+  <body>
+    <p>This page moved to <a href="/${to}/">${site}${to}/</a></p>
+  </body>
+</html>
+`);
+}
