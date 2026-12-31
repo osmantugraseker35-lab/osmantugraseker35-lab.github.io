@@ -6,8 +6,8 @@ const owner = 'osmantugraseker35-lab';
 const site = `https://${owner}.github.io/`;
 const code = (repo) => `https://github.com/${owner}/${repo}`;
 const download = (repo, file = `${repo}.exe`) => `${code(repo)}/releases/latest/download/${file}`;
-// project-launcher sürümü çıkmadan sayfa gönderilmez.
-const launcher = { published: true, url: `${code('project-launcher')}/releases/latest/download/project-launcher.exe`, name: { tr: 'atölye', en: 'Project Launcher' }, color: '#4d4a12', kisa: { tr: 'tek pencereden', en: 'one window' } };
+// project-launcher sürümü çıkınca published: true yapılır.
+const launcher = { published: false, url: `${code('project-launcher')}/releases/latest/download/project-launcher.exe`, name: { tr: 'atölye', en: 'Project Launcher' }, color: '#4d4a12', kisa: { tr: 'tek pencereden', en: 'one window' } };
 
 const programs = {
   cizelge: {
