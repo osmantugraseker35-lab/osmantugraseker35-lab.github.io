@@ -103,15 +103,16 @@ const kilit = (tr) => {
 
 const kaynak = (tr) => {
   const sol = tr ? 'biri' : 'you', sag = tr ? 'öteki' : 'them';
+  const [en, boy] = tr ? ['en', 'boy'] : ['w', 'h'];
   const cagri = (x, y, a, b) => kutu(x, y, 150, 30, 'z') + yazi(x + 12, y + 20, `ciz(${a}, ${b})`, 'd kod');
   return yazi(20, 20, sol, 'd kucuk') + yazi(198, 20, sag, 'd kucuk')
-    + cagri(20, 28, '<tspan class="sari">en</tspan>', 'y') + cagri(190, 28, 'x', '<tspan class="sari">boy</tspan>')
+    + cagri(20, 28, `<tspan class="sari">${en}</tspan>`, 'y') + cagri(190, 28, 'x', `<tspan class="sari">${boy}</tspan>`)
     + cizgi('M95 60C95 100 180 90 180 118', 'c ciz', zaman(0.4, 0.6)) + cizgi('M265 60C265 100 180 90 180 118', 'c ciz', zaman(0.4, 0.6))
     + nokta(180, 120, 6, 's belir', zaman(1, 0.2))
     + kutu(90, 138, 180, 36, 'c')
     + yazi(112, 162, 'ciz(', 'd kod buyuk') + yazi(177, 162, ',', 'd kod buyuk') + yazi(228, 162, ')', 'd kod buyuk')
-    + grup('kay', 1.1, 0.6, yazi(150, 162, 'en', 'sari kod buyuk'), ';--x:-90px;--y:-114px')
-    + grup('kay', 1.45, 0.6, yazi(190, 162, 'boy', 'sari kod buyuk'), ';--x:80px;--y:-114px')
+    + grup('kay', 1.1, 0.6, yazi(150, 162, en, 'sari kod buyuk'), ';--x:-90px;--y:-114px')
+    + grup('kay', 1.45, 0.6, yazi(190, 162, boy, 'sari kod buyuk'), ';--x:80px;--y:-114px')
     + grup('belir', 2.1, 0.3, yazi(180, 195, tr ? 'iki değişiklik de duruyor' : 'both changes kept', 'd orta kucuk'));
 };
 
@@ -131,7 +132,7 @@ const gerisar = (tr) => {
 const kanca = (tr) => {
   const uc = (y, ad) => kutu(262, y, 86, 36, 'c') + yazi(305, y + 23, ad, 'd orta');
   const paket = (g, s, y, cls = 'kay') => grup(cls, g, s, kutu(236, y - 8, 16, 16, 's'), `;--x:-138px;--y:${100 - y}px`);
-  return kutu(12, 76, 84, 48, 'd') + yazi(54, 97, 'kanca', 'm orta kalin') + yazi(54, 114, tr ? 'diskte' : 'on disk', 'm orta kucuk')
+  return kutu(12, 76, 84, 48, 'd') + yazi(54, 97, tr ? 'kanca' : 'server', 'm orta kalin') + yazi(54, 114, tr ? 'diskte' : 'on disk', 'm orta kucuk')
     + cizgi('M96 100C170 100 180 32 262 32M96 100H262M96 100C170 100 180 168 262 168', 'c ince')
     + uc(14, tr ? 'ödeme' : 'billing') + uc(82, tr ? 'depo' : 'stock') + uc(150, tr ? 'posta' : 'mail')
     + paket(0.2, 0.8, 32) + tik(236, 12, 1) + paket(0.4, 0.8, 168) + tik(236, 148, 1.2)

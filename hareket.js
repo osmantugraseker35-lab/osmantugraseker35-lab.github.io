@@ -20,6 +20,10 @@ if (dugme) {
   dugme.hidden = false;
 }
 
+// Dil bağlantısına basınca seçim saklanır, yoksa kök adres eski seçime döner.
+const dil = document.querySelector('header a[hreflang]');
+dil?.addEventListener('click', () => { try { localStorage.setItem('dil', dil.hreflang); } catch {} });
+
 // Tabela ve çizimler görünür olunca bir kez oynar.
 if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
   const harfler = 'abcçdefgğhıijklmnoöprsştuüvyz';
@@ -31,7 +35,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'Intersecti
     const bas = performance.now() + Number(el.style.getPropertyValue('--i')) * 70;
     const adim = (simdi) => {
       const oturan = Math.floor((simdi - bas - 120) / 40);
-      ad.textContent = [...son].map((h, i) => (i < oturan ? h : harfler[Math.floor(simdi / 60 + i * 7) % harfler.length])).join('');
+      ad.textContent = [...son].map((h, i) => (i < oturan || h === ' ' ? h : harfler[Math.floor(simdi / 60 + i * 7) % harfler.length])).join('');
       if (oturan < son.length) requestAnimationFrame(adim);
     };
     requestAnimationFrame(adim);

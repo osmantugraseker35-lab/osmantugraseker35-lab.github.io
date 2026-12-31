@@ -5,99 +5,97 @@ import { sahneler } from './sahneler.mjs';
 const owner = 'osmantugraseker35-lab';
 const site = `https://${owner}.github.io/`;
 const code = (repo) => `https://github.com/${owner}/${repo}`;
-// Sayfa, atolye.exe indirilebilir olmadan gönderilmez.
-const launcher = { published: true, url: `${code('atolye')}/releases/latest/download/atolye.exe`, color: '#4d4a12', kisa: { tr: 'tek pencereden', en: 'one window' } };
+const download = (repo, file = `${repo}.exe`) => `${code(repo)}/releases/latest/download/${file}`;
+// project-launcher sürümü çıkmadan sayfa gönderilmez.
+const launcher = { published: true, url: `${code('project-launcher')}/releases/latest/download/project-launcher.exe`, name: { tr: 'atölye', en: 'Project Launcher' }, color: '#4d4a12', kisa: { tr: 'tek pencereden', en: 'one window' } };
 
 const programs = {
   cizelge: {
-    name: 'çizelge', color: '#1f4d3a',
-    indir: `${code('cizelge')}/releases/latest/download/cizelge.exe`,
+    repo: 'school-timetable', name: { tr: 'çizelge', en: 'School Timetable' }, color: '#1f4d3a',
     kisa: { tr: 'ders programı', en: 'timetable' },
     tr: ['Okulun ders programını yapacağım.', 'Okulun türünü ve şube sayısını seç, dersler haftalık saatleriyle gelsin. Programı sayfa yapar, sen elle düzeltir, sınıf sınıf ya da öğretmen öğretmen resim olarak indirirsin.'],
-    en: ['I have to make the school timetable.', 'Pick the kind of school and the number of classes. The page builds the timetable, you move lessons by hand and save each class or teacher as a picture. In Turkish.'],
+    en: ['I have to make the school timetable.', 'Pick the kind of school and the number of classes. The page builds the timetable, you move lessons by hand and save each class or teacher as a picture.'],
   },
   suret: {
-    name: 'suret', color: '#7a1f2b',
+    repo: 'e-invoice-checker', name: { tr: 'suret', en: 'E-Invoice Checker' }, color: '#7a1f2b',
     kisa: { tr: 'e-Fatura', en: 'Turkish e-invoice' },
     tr: ['e-Fatura geldi, XML’i açamıyorum.', 'Dosyayı sayfaya bırak, faturayı olduğu gibi gör. Toplamları ve imzayı denetler. Sertifikayı verene güvenilip güvenilmeyeceğine ve sertifikanın iptal edilip edilmediğine Kamu SM listelerinden kendisi bakar. Excel’e aktarır. Dosya bilgisayarından çıkmaz.'],
     en: ['I got a Turkish e-invoice and cannot open the XML.', 'Drop the file to see the invoice. It checks totals and signatures, and looks up the certificate issuer and revocation status in the Kamu SM lists on its own. Exports to Excel. Nothing is uploaded.'],
   },
   flowchartmaker: {
-    name: 'flowchartmaker', color: '#1f3335', download: true,
-    indir: `${code('flowchartmaker')}/releases/latest/download/flowchartmakerots.exe`,
+    repo: 'flowchartmaker', exe: 'flowchartmakerots.exe', name: { tr: 'flowchartmaker', en: 'flowchartmaker' }, color: '#1f3335', download: true,
     kisa: { tr: 'akış şeması', en: 'flowcharts' },
-    tr: ['Akış şeması ödevim var.', 'Şemayı çiz, adım adım çalıştır, değişkenlerin nasıl değiştiğini gör. Windows ve Linux için.'],
-    en: ['I have flowchart homework.', 'Draw the chart, run it step by step and watch the variables change. For Windows and Linux.'],
+    tr: ['Akış şeması ödevim var.', 'Şemayı çiz, adım adım çalıştır, değişkenlerin nasıl değiştiğini gör. Windows, Linux ve Android için.'],
+    en: ['I have flowchart homework.', 'Draw the chart, run it step by step and watch the variables change. For Windows, Linux and Android.'],
   },
   'baski-kontrol': {
-    name: 'baski-kontrol', color: '#33403d',
+    repo: 'print-check', name: { tr: 'baski-kontrol', en: 'Print Check' }, color: '#33403d',
     kisa: { tr: 'STL denetimi', en: 'STL check' },
     tr: ['Bu STL düzgün basılır mı?', 'Modeli bırak, ince duvarı, destek isteyen yeri, açık kenarı ve tablaya sığıp sığmadığını göstersin. Kaç gram filament gideceğini de hesaplar.'],
     en: ['Will this STL print properly?', 'Drop the model to see thin walls, overhangs, open edges and whether it fits the bed. It also estimates filament weight and cost.'],
   },
   beraber: {
-    name: 'beraber', color: '#5a3a16',
+    repo: 'collab-editor', name: { tr: 'beraber', en: 'Collab Editor' }, color: '#5a3a16',
     kisa: { tr: 'ortak yazı', en: 'shared editing' },
     tr: ['Ortak yazı düzenleyicisi kendi sunucumda dursun.', 'Birkaç kişi aynı metne yazar, bağlantı kopsa da devam eder, geri gelince hepsi birleşir. Kendi sunucunda hesap ve belge başına yetki var, birden çok süreçle çalışır, silinen metin kayıttan çıkar. Yayındaki sayfada hesap yok, tek tarayıcıda üç kişiyi canlandırır.'],
     en: ['I want a shared text editor on my own server.', 'Several people type in one text, keep going offline and merge when they reconnect. On your own server you get accounts, per-document permissions and multiple processes, and deleted text leaves the log. The public page has no accounts and simulates three people in one browser.'],
   },
   sapma: {
-    name: 'sapma', color: '#153d39', english: '?lang=en',
+    repo: 'api-diff', name: { tr: 'sapma', en: 'API Diff' }, color: '#153d39',
     kisa: { tr: 'API farkı', en: 'API drift' },
     tr: ['API yanıtında ne değişti?', 'İki JSON örneğini karşılaştır. Kaybolan alanları, yeni alanları ve tür değişikliklerini gör. Veriler tarayıcıda kalır. VS Code ve Visual Studio’da da çalışır.'],
     en: ['What changed in the API response?', 'Compare two JSON samples to spot missing fields, additions and type changes. Your data stays in the browser. Also available in VS Code and Visual Studio.'],
   },
   kordugum: {
-    name: 'kördüğüm', color: '#23315e', english: 'en/',
+    repo: 'regex-doctor', name: { tr: 'kördüğüm', en: 'Regex Doctor' }, color: '#23315e',
     kisa: { tr: 'kilitlenen regex', en: 'slow regex' },
     tr: ['Bir metin sunucuyu kilitledi, hangi regex yüzünden?', 'Kilitlenen regexi ve onu kilitleyen metni bulur, aynı eşleştiğini kanıtladığı hızlı karşılığını yazar. Komut satırı ve ESLint kuralı var.'],
     en: ['One string hung my server. Which regex did it?', 'Finds the regex and the string that hangs it, then writes a fast one proven to match the same way. Command line and ESLint rule included.'],
   },
   kilit: {
-    name: 'kilit', color: '#17455c',
+    repo: 'pg-lock-check', name: { tr: 'kilit', en: 'PG Lock Check' }, color: '#17455c',
     kisa: { tr: 'Postgres kilidi', en: 'Postgres locks' },
     tr: ['Bu taşıma canlıdaki tabloyu kilitler mi?', 'SQL’i gömülü bir Postgres’te çalıştırır, hangi tablonun ne zamana kadar okunamadığını ya da yazılamadığını gösterir. --siki ile uyarılar da CI işini durdurur. VS Code ve Visual Studio’da da çalışır.'],
     en: ['Will this migration lock a live table?', 'Runs your SQL in an embedded Postgres and shows which tables cannot be read or written, and until when. Use --siki to fail CI on warnings. Also available in VS Code and Visual Studio.'],
   },
   kaynak: {
-    name: 'kaynak', color: '#4b2e5e',
+    repo: 'structural-merge', name: { tr: 'kaynak', en: 'Structural Merge' }, color: '#4b2e5e',
     kisa: { tr: 'git çakışması', en: 'git conflicts' },
     tr: ['Git çakışma diyor ama farklı yerleri değiştirdik.', 'Satırlara değil kodun yapısına bakarak birleştirir. Dokuz dil tanır, git merge sırasında kendiliğinden çalışır.'],
     en: ['Git says conflict, but we changed different things.', 'Merges by the structure of the code instead of its lines. Knows nine languages and runs inside git merge.'],
   },
   gerisar: {
-    name: 'gerisar', color: '#1d4a63',
+    repo: 'python-rewind', name: { tr: 'gerisar', en: 'Python Rewind' }, color: '#1d4a63',
     kisa: { tr: 'Python geri sarma', en: 'Python rewind' },
     tr: ['Bu değişken ne zaman bozuldu?', 'Python programını satır satır kaydeder, ileri geri sardırır. Komut satırında --haric ile dosya ve klasörleri kaydın dışında tutabilirsin. VS Code ve Visual Studio’da da çalışır.'],
     en: ['When did this variable go wrong?', 'Records a Python program line by line and lets you scrub back and forth. Use --haric to skip files and folders in the trace. Also available in VS Code and Visual Studio.'],
   },
   kanca: {
-    name: 'kanca', color: '#5b2c00', download: true,
-    indir: `${code('kanca')}/releases/latest/download/kanca-windows-x64.zip`,
+    repo: 'webhook-delivery', name: { tr: 'kanca', en: 'Webhook Delivery' }, color: '#5b2c00', download: true,
     kisa: { tr: 'webhook teslimi', en: 'webhooks' },
     tr: ['Karşı taraf kapalıyken webhook’lar kayboluyor.', 'Olayı diske yazar, imzalar, alıcı açılana kadar yeniden dener. Panelde geçmiş, kullanıcı hesapları ve dört yetki var. Aynı makinede birden çok sunucu aynı veritabanını paylaşabilir. Rust ile yazılmış tek dosya.'],
     en: ['Webhooks vanish when the other side is down.', 'Writes each event to disk, signs it and retries until the receiver is back. The web panel has user accounts and four roles. Several servers on one machine can share a database. One Rust binary.'],
   },
   cogunluk: {
-    name: 'çoğunluk', color: '#26443a',
+    repo: 'raft-playground', name: { tr: 'çoğunluk', en: 'Raft Playground' }, color: '#26443a',
     kisa: { tr: 'Raft kümesi', en: 'Raft cluster' },
     tr: ['Raft’ta lider çökünce ne oluyor?', 'Beş sunuculu bir kümeyi tarayıcıda boz: sunucu kapat, hat kes, sonra zamanı geri sar.'],
     en: ['What happens in Raft when the leader dies?', 'Break a five-server cluster in the browser: stop servers, cut links, then rewind time.'],
   },
   defter: {
-    name: 'defter', color: '#4a1420',
+    repo: 'pure-python-sql', name: { tr: 'defter', en: 'Pure Python SQL' }, color: '#4a1420',
     kisa: { tr: 'SQL denemesi', en: 'try SQL' },
     tr: ['SQL denemek istiyorum, kurmadan.', 'Tablo aç, CSV yükle, SQL ile sor. Python ile yazılan veritabanında komut satırından CSV ve JSON çıktısı alabilirsin. VS Code ve Visual Studio’da da çalışır.'],
     en: ['I want to try SQL without installing anything.', 'Create a table, load a CSV, query it. The Python database also exports CSV and JSON from the command line. Also available in VS Code and Visual Studio.'],
   },
   hece: {
-    name: 'hece', color: '#7b2d12',
+    repo: 'turkish-lang', name: { tr: 'hece', en: 'Turkish Lang' }, color: '#7b2d12',
     kisa: { tr: 'Türkçe dil', en: 'Turkish language' },
     tr: ['Türkçe komutlarla program yazılır mı?', 'Türkçe sözdizimli, türleri denetlenen bir dil. Rust ile yazılmış derleyicisi tarayıcıda çalışır.'],
     en: ['Can you program with Turkish keywords?', 'A statically typed language with Turkish syntax. Its Rust compiler runs in the browser and emits WebAssembly.'],
   },
   arabul: {
-    name: 'arabul', color: '#1c2a52',
+    repo: 'static-search', name: { tr: 'arabul', en: 'Static Search' }, color: '#1c2a52',
     kisa: { tr: 'Türkçe arama', en: 'Turkish search' },
     tr: ['Kelime ek alınca arama bulamıyor.', '“Kitaplarımızdan” yazınca “kitabı” geçen sayfayı da bulur. Komut satırında --desen ile hangi sayfaların aranacağını seç.'],
     en: ['Search misses Turkish words with suffixes.', 'Finds a page that says “kitabı” when you type “kitaplarımızdan”. Filter pages with --desen in the CLI.'],
@@ -134,16 +132,16 @@ const words = {
     heading: 'Ne yapacaksın?', lead: 'Cümleni bul, programı aç. Hepsi ücretsiz, üyelik istemez.',
     open: 'Aç', download: 'İndir', app: 'Windows uygulamasını indir', windows: 'Windows için indir', others: 'Diğer sistemler', launcher: 'atölye, yayımlanan programlarımı tek pencereden indirir, açar, günceller ve kaldırır. Dosya imzasız olduğu için Windows ilk açılışta uyarır.', board: 'Projeler', source: 'Kaynak kodu', shot: 'ekran görüntüsü',
     models: 'Maket basacağım.', modelsLead: 'Türkiye’de yapılan araçların ölçekli maketleri. Baskı dosyaları ve montajı depolarında. Resmî değildir, hobi projesidir.', model: '3D baskı maketi',
-    developers: 'Kod yazıyorum.', other: 'English', otherLang: 'en', otherUrl: 'en/', skip: 'İçeriğe geç', dark: 'Koyu tema', light: 'Açık tema',
+    developers: 'Kod yazıyorum.', other: 'English', otherLang: 'en', otherUrl: '../', skip: 'İçeriğe geç', dark: 'Koyu tema', light: 'Açık tema',
   },
   en: {
     notice: 'Software, models and documentation may contain errors. Verify results and back up your data before important operations. To the extent permitted by applicable law, I accept no liability for calculation errors, incomplete or incorrect results, data loss, user mistakes or other damage arising from use of this material.', disclaimer: 'Disclaimer',
     title: 'Regex, Postgres, git and Python tools, plus 3D-printable models',
     description: 'Free open source tools: find regexes that hang, see what a Postgres migration locks, merge git conflicts by structure, rewind Python programs. Plus 3D-printable scale models.',
-    heading: 'What are you stuck on?', lead: 'Find your sentence, open the tool. All free, no sign-up. Most of the pages are still in Turkish.',
-    open: 'Open', download: 'Download', app: 'Download the Windows app', windows: 'Download for Windows', others: 'Other systems', launcher: 'atölye downloads, opens, updates and removes my released tools from one window. The file is unsigned, so Windows warns on first run.', board: 'Projects', source: 'Source code', shot: 'screenshot',
+    heading: 'What are you stuck on?', lead: 'Find your sentence, open the tool. All free, no sign-up.',
+    open: 'Open', download: 'Download', app: 'Download the Windows app', windows: 'Download for Windows', others: 'Other systems', launcher: 'Project Launcher downloads, opens, updates and removes my released tools from one window. The file is unsigned, so Windows warns on first run.', board: 'Projects', source: 'Source code', shot: 'screenshot',
     models: 'I want to print a model.', modelsLead: 'Scale models of vehicles made in Turkey. Print files and assembly steps are in each repository. Unofficial fan projects.', model: '3D-printable model',
-    developers: 'I write code.', everyone: 'I need to get something done.', other: 'Türkçe', otherLang: 'tr', otherUrl: '../', skip: 'Skip to content', dark: 'Dark theme', light: 'Light theme',
+    developers: 'I write code.', everyone: 'I need to get something done.', other: 'Türkçe', otherLang: 'tr', otherUrl: 'tr/', skip: 'Skip to content', dark: 'Dark theme', light: 'Light theme',
   },
 };
 
@@ -160,31 +158,34 @@ const asset = { css: `sayfa.css?v=${digest(css)}`, js: `hareket.js?v=${digest(te
 
 const escape = (text) => text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
+// ?lang= ya da kayıtlı seçim başka dili gösteriyorsa o sayfaya geçer. Kayıtlı seçim yalnızca kök adreste uygulanır.
+const choose = (lang) => `{ const q = new URLSearchParams(location.search).get('lang'); let d = q === 'tr' || q === 'en' ? q : null; try { if (d) localStorage.setItem('dil', d);${lang === 'en' ? " else d = localStorage.getItem('dil');" : ''} } catch {} if (d === '${lang === 'en' ? 'tr' : 'en'}') location.replace('${lang === 'en' ? 'tr/' : '../'}' + location.hash); }`;
+
 function page(lang) {
   const w = words[lang];
-  const up = lang === 'tr' ? '' : '../';
-  const url = lang === 'tr' ? site : `${site}en/`;
+  const up = lang === 'en' ? '' : '../';
+  const url = lang === 'en' ? site : `${site}tr/`;
   const row = (id, level, big) => {
     const p = programs[id];
     const [sentence, text] = p[lang];
-    const main = p.download ? `${code(id)}${id === 'kanca' ? '/releases/latest' : '#readme'}` : `${site}${id}/${(lang === 'en' && p.english) || ''}`;
-    const link = (cls, href, label) => `<a${cls && ` class="${cls}"`} href="${href}">${label}<span class="gizli">: ${p.name}</span></a>`;
-    // indir alanı boş olan projede Windows bağlantısı çıkmaz.
+    const name = p.name[lang];
+    const main = p.download ? `${code(p.repo)}/releases/latest` : `${site}${p.repo}/?lang=${lang}`;
+    const exe = download(p.repo, p.exe);
+    const link = (cls, href, label) => `<a${cls && ` class="${cls}"`} href="${href}">${label}<span class="gizli">: ${name}</span></a>`;
     const buttons = [
-      p.download && p.indir ? link('ac', p.indir, w.windows) : link('ac', main, p.download ? w.download : w.open),
-      p.download && p.indir && link('', main, w.others),
-      !p.download && p.indir && link('indir', p.indir, w.windows),
-      link('', code(id), w.source),
-    ].filter(Boolean).join(' ');
+      p.download ? link('ac', exe, w.windows) : link('ac', main, w.open),
+      p.download ? link('', main, w.others) : link('indir', exe, w.windows),
+      link('', code(p.repo), w.source),
+    ].join(' ');
     const [draw, altTr, altEn] = sahneler[id];
     return `      <article id="${id}" class="${big ? 'genis' : 'satir'}" style="--renk: ${p.color}">
         <div class="yazi">
           <h${level}><a href="${main}">${escape(sentence)}</a></h${level}>
-          <p><b>${p.name}.</b> ${escape(text)}</p>
+          <p><b>${name}.</b> ${escape(text)}</p>
           <p class="git">${buttons}</p>
         </div>
         <div class="sahne"><svg viewBox="0 0 360 200" width="360" height="200" fill="none" stroke="currentColor" stroke-width=".7" role="img" aria-label="${escape(lang === 'tr' ? altTr : altEn)}">${draw(lang === 'tr')}</svg></div>
-        <img src="${up}resim/${id}.webp" alt="${p.name} ${w.shot}" width="1280" height="800"${id === 'cizelge' && lang === 'tr' ? '' : ' loading="lazy"'}>
+        <img src="${up}resim/${id}.webp" alt="${name} ${w.shot}" width="1280" height="800"${id === 'cizelge' && lang === 'tr' ? '' : ' loading="lazy"'}>
       </article>`;
   };
   const forEveryone = `    <section${lang === 'en' ? ' aria-labelledby="herkes"' : ''}>
@@ -194,8 +195,8 @@ ${lang === 'en' ? `      <h2 id="herkes" class="ara">${w.everyone}</h2>\n` : ''}
       <h2 id="kod" class="ara">${w.developers}</h2>
       <div class="editor">
         <h3>VS Code &amp; Visual Studio</h3>
-        <p>${lang === 'tr' ? 'GeriSar, Defter, Kilit ve Sapma’yı açık dosyan üzerinde çalıştır. VS Code eklentisini veya Visual Studio Harici Araçlar paketini indir.' : 'Run GeriSar, Defter, Kilit and Sapma on the current file. Get the VS Code extension or the Visual Studio External Tools package.'}</p>
-        <p class="git"><a href="${code('editor-araclari')}/releases/latest/download/Editor-Araclari.vsix">VS Code (.vsix)</a> <a href="${code('editor-araclari')}/releases/latest/download/VisualStudio.zip">Visual Studio (.zip)</a> <a href="${code('editor-araclari')}#readme">${lang === 'tr' ? 'Kurulum' : 'Setup'}</a></p>
+        <p>${lang === 'tr' ? 'GeriSar, Defter, Kilit ve Sapma’yı açık dosyan üzerinde çalıştır. VS Code eklentisini veya Visual Studio Harici Araçlar paketini indir.' : 'Run Python Rewind, Pure Python SQL, PG Lock Check and API Diff on the current file. Get the VS Code extension or the Visual Studio External Tools package.'}</p>
+        <p class="git"><a href="${code('editor-tools')}/releases/latest/download/Editor-Araclari.vsix">VS Code (.vsix)</a> <a href="${code('editor-tools')}/releases/latest/download/VisualStudio.zip">Visual Studio (.zip)</a> <a href="${code('editor-tools')}#readme">${lang === 'tr' ? 'Kurulum' : 'Setup'}</a></p>
       </div>
 ${developers.map((id) => row(id, 3, false)).join('\n')}
     </section>`;
@@ -209,9 +210,9 @@ ${models.slice(from, to).map(([repo, name, scale]) => `        <li><a href="${co
     </section>`;
   const order = lang === 'tr' ? [forEveryone, forDevelopers, forPrinters] : [forDevelopers, forEveryone, forPrinters];
   const tiles = (lang === 'tr' ? [...everyone, ...developers] : [...developers, ...everyone]).map((id) => ({ id, ...programs[id] }));
-  if (launcher.published) tiles.push({ id: 'atolye', name: 'atölye', ...launcher });
+  if (launcher.published) tiles.push({ id: 'atolye', ...launcher });
   const board = tiles
-    .map((p, i) => `        <li><a href="#${p.id}" style="--renk: ${p.color}; --i: ${i}" aria-label="${p.name}: ${p.kisa[lang]}"><b>${p.name}</b><span>${p.kisa[lang]}</span></a></li>`).join('\n');
+    .map((p, i) => `        <li><a href="#${p.id}" style="--renk: ${p.color}; --i: ${i}" aria-label="${p.name[lang]}: ${p.kisa[lang]}"><b>${p.name[lang]}</b><span>${p.kisa[lang]}</span></a></li>`).join('\n');
   return `<!doctype html>
 <html lang="${lang}">
   <head>
@@ -220,8 +221,10 @@ ${models.slice(from, to).map(([repo, name, scale]) => `        <li><a href="${co
     <title>${w.title}</title>
     <meta name="description" content="${w.description}">
     <link rel="canonical" href="${url}">
-    <link rel="alternate" hreflang="tr" href="${site}">
-    <link rel="alternate" hreflang="en" href="${site}en/">
+    <link rel="alternate" hreflang="en" href="${site}">
+    <link rel="alternate" hreflang="tr" href="${site}tr/">
+    <link rel="alternate" hreflang="x-default" href="${site}">
+    <script>${choose(lang)}</script>
     <meta property="og:type" content="website">
     <meta property="og:title" content="${w.title}">
     <meta property="og:description" content="${w.description}">
@@ -241,7 +244,7 @@ ${models.slice(from, to).map(([repo, name, scale]) => `        <li><a href="${co
       <p><a href="https://github.com/${owner}">${owner}</a> <span><button type="button" class="tema" data-koyu="${w.dark}" data-acik="${w.light}" hidden></button> <a href="${w.otherUrl}" lang="${w.otherLang}" hreflang="${w.otherLang}">${w.other}</a></span></p>
       <h1>${w.heading}</h1>
       <p class="giris">${w.lead}</p>${launcher.published ? `
-      <p class="baslatici" id="atolye"><a href="${launcher.url}">${w.app}</a> <span>${w.launcher}</span> <a class="kaynak" href="${code('atolye')}">${w.source}<span class="gizli">: atölye</span></a></p>` : ''}
+      <p class="baslatici" id="atolye"><a href="${launcher.url}">${w.app}</a> <span>${w.launcher}</span> <a class="kaynak" href="${code('project-launcher')}">${w.source}<span class="gizli">: ${launcher.name[lang]}</span></a></p>` : ''}
       <nav aria-label="${w.board}">
         <ul class="tabela">
 ${board}
@@ -258,13 +261,13 @@ ${order.join('\n')}
 `;
 }
 
-mkdirSync('en', { recursive: true });
-writeFileSync('index.html', page('tr'));
-writeFileSync('en/index.html', page('en'));
-const live = Object.keys(programs).filter((id) => !programs[id].download);
+mkdirSync('tr', { recursive: true });
+writeFileSync('index.html', page('en'));
+writeFileSync('tr/index.html', page('tr'));
+const live = Object.values(programs).filter((p) => !p.download).map((p) => `${site}${p.repo}/`);
 writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[site, `${site}en/`, ...live.flatMap((id) => [`${site}${id}/`, ...(programs[id].english ? [`${site}${id}/${programs[id].english}`] : [])])].map((url) => `  <url><loc>${url}</loc></url>`).join('\n')}
+${[site, `${site}tr/`, ...live].map((url) => `  <url><loc>${url}</loc></url>`).join('\n')}
 </urlset>
 `);
 writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site}sitemap.xml\n`);
@@ -295,3 +298,21 @@ for (const [from, to] of Object.entries(moved)) {
 </html>
 `);
 }
+
+// İngilizce eskiden /en/ altındaydı.
+mkdirSync('en', { recursive: true });
+writeFileSync('en/index.html', `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <title>Moved</title>
+    <link rel="canonical" href="${site}">
+    <script>location.replace('/?lang=en' + location.hash);</script>
+    <noscript><meta http-equiv="refresh" content="0; url=/"></noscript>
+  </head>
+  <body>
+    <p>This page moved to <a href="/">${site}</a></p>
+  </body>
+</html>
+`);
