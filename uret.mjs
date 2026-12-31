@@ -27,8 +27,8 @@ const programs = {
   },
   beraber: {
     name: 'beraber', color: '#5a3a16',
-    tr: ['Aynı yazıyı birlikte yazacağız.', 'Bağlantıyı gönder, birlikte yazın. İnternet kopsa da yazmaya devam edilir, geri gelince herkesin yazdığı birleşir.'],
-    en: ['We want to write the same text together.', 'Share a link and type together. Keep typing when the connection drops, everything merges when it comes back.'],
+    tr: ['Ortak yazı düzenleyicisi kendi sunucumda dursun.', 'Birkaç kişi aynı metne yazar, bağlantı kopsa da devam eder, geri gelince hepsi birleşir. Sayfadaki deneme tek tarayıcıda üç kişiyi canlandırır, başkalarıyla yazmak için sunucuyu çalıştırmak gerekir.'],
+    en: ['I want a shared text editor on my own server.', 'Several people type in one text, keep going offline and merge when they reconnect. The page simulates three people in one browser. To write with others, run the server.'],
   },
   kordugum: {
     name: 'kördüğüm', color: '#23315e',
@@ -76,8 +76,8 @@ const programs = {
     en: ['Search misses Turkish words with suffixes.', 'Finds a page that says “kitabı” when you type “kitaplarımızdan”. No server needed.'],
   },
 };
-const everyone = ['cizelge', 'suret', 'flowchartmaker', 'baski-kontrol', 'beraber'];
-const developers = ['kordugum', 'kilit', 'kaynak', 'gerisar', 'kanca', 'cogunluk', 'defter', 'hece', 'arabul'];
+const everyone = ['cizelge', 'suret', 'flowchartmaker', 'baski-kontrol'];
+const developers = ['kordugum', 'kilit', 'kaynak', 'gerisar', 'kanca', 'beraber', 'cogunluk', 'defter', 'hece', 'arabul'];
 
 const models = [
   ['KAAN_3D_Maket', 'KAAN', '1:72'], ['Hurkus_3D_Maket', 'HÜRKUŞ-II', '1:72'], ['ATAK_3D_Maket', 'T129 ATAK', '1:72'],
