@@ -1,4 +1,5 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { sahneler } from './sahneler.mjs';
 
 const owner = 'osmantugraseker35-lab';
@@ -136,6 +137,17 @@ const words = {
   },
 };
 
+// Dosya adları sabit olduğu için tarayıcı eski kopyayı yeni sayfayla açabiliyor; adrese içerik özeti eklenir.
+const digest = (data) => createHash('sha256').update(data).digest('hex').slice(0, 8);
+const text = (file) => readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+const fonts = {};
+const css = text('sayfa.css').replace(/url\((yazi\/[^)?]+)(\?v=\w+)?\)/g, (_, file) => {
+  fonts[file] = `${file}?v=${digest(readFileSync(file))}`;
+  return `url(${fonts[file]})`;
+});
+writeFileSync('sayfa.css', css);
+const asset = { css: `sayfa.css?v=${digest(css)}`, js: `hareket.js?v=${digest(text('hareket.js'))}`, font: fonts['yazi/sofia-sans-condensed-latin-wght-normal.woff2'] };
+
 const escape = (text) => text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
 function page(lang) {
@@ -161,7 +173,7 @@ function page(lang) {
           <p><b>${p.name}.</b> ${escape(text)}</p>
           <p class="git">${buttons}</p>
         </div>
-        <div class="sahne"><svg viewBox="0 0 360 200" role="img" aria-label="${escape(lang === 'tr' ? altTr : altEn)}">${draw(lang === 'tr')}</svg></div>
+        <div class="sahne"><svg viewBox="0 0 360 200" width="360" height="200" fill="none" stroke="currentColor" stroke-width=".7" role="img" aria-label="${escape(lang === 'tr' ? altTr : altEn)}">${draw(lang === 'tr')}</svg></div>
         <img src="${up}resim/${id}.webp" alt="${p.name} ${w.shot}" width="1280" height="800"${id === 'cizelge' && lang === 'tr' ? '' : ' loading="lazy"'}>
       </article>`;
   };
@@ -204,10 +216,10 @@ ${models.map(([repo, name, scale]) => `        <li><a href="${code(repo)}"><img 
     <meta property="og:image" content="${site}resim/paylasim.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f4d3a'/%3E%3Cpath d='M9 12a7 7 0 1 1 9 7v3m0 3v3' stroke='%23fff' stroke-width='4' fill='none'/%3E%3C/svg%3E">
-    <link rel="preload" href="${up}yazi/sofia-sans-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="${up}sayfa.css">
+    <link rel="preload" href="${up}${asset.font}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="${up}${asset.css}">
     <meta name="color-scheme" content="light dark">
-    <script src="${up}hareket.js" defer></script>
+    <script src="${up}${asset.js}" defer></script>
   </head>
   <body>
     <a class="atla" href="#icerik">${w.skip}</a>

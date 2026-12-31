@@ -1,7 +1,7 @@
-@font-face { font-family: Sofia; src: url(yazi/sofia-sans-latin-wght-normal.woff2) format("woff2"); font-weight: 1 1000; font-display: swap; }
-@font-face { font-family: Sofia; src: url(yazi/sofia-sans-latin-ext-wght-normal.woff2) format("woff2"); font-weight: 1 1000; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
-@font-face { font-family: Tabela; src: url(yazi/sofia-sans-condensed-latin-wght-normal.woff2) format("woff2"); font-weight: 1 1000; font-display: swap; }
-@font-face { font-family: Tabela; src: url(yazi/sofia-sans-condensed-latin-ext-wght-normal.woff2) format("woff2"); font-weight: 1 1000; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: Sofia; src: url(yazi/sofia-sans-latin-wght-normal.woff2?v=541ba74d) format("woff2"); font-weight: 1 1000; font-display: swap; }
+@font-face { font-family: Sofia; src: url(yazi/sofia-sans-latin-ext-wght-normal.woff2?v=9d2fcd99) format("woff2"); font-weight: 1 1000; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: Tabela; src: url(yazi/sofia-sans-condensed-latin-wght-normal.woff2?v=299accdd) format("woff2"); font-weight: 1 1000; font-display: swap; }
+@font-face { font-family: Tabela; src: url(yazi/sofia-sans-condensed-latin-ext-wght-normal.woff2?v=314a69e2) format("woff2"); font-weight: 1 1000; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
 
 :root { --kenar: clamp(1.25rem, 5vw, 5rem); --zemin: #ccd2d9; --murekkep: #14191d; --sari: #ffcf3f; color-scheme: light dark; }
 @media (prefers-color-scheme: dark) { :root { --zemin: #171d22; --murekkep: #dde2e7; } }
@@ -71,7 +71,7 @@ article { overflow: hidden; }
 
 /* çizimler */
 .sahne { align-self: center; justify-self: center; width: 100%; max-width: 34rem; padding: 0 var(--kenar) 1.5rem; }
-.sahne svg { display: block; width: 100%; height: auto; overflow: visible; font: 14px Sofia, sans-serif; }
+.sahne svg { fill: #000; stroke: none; stroke-width: 1; display: block; width: 100%; height: auto; overflow: visible; font: 14px Sofia, sans-serif; }
 .sahne .d { fill: #fff; }
 .sahne .m { fill: var(--renk); }
 .sahne .s, .sahne .sari { fill: var(--sari); }
