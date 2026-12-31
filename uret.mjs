@@ -32,8 +32,8 @@ const programs = {
   },
   sapma: {
     name: 'sapma', color: '#153d39', english: '?lang=en',
-    tr: ['API yanıtında ne değişti?', 'İki JSON örneğini karşılaştır. Kaybolan alanları, yeni alanları ve tür değişikliklerini gör. Veriler tarayıcıda kalır.'],
-    en: ['What changed in the API response?', 'Compare two JSON samples to spot missing fields, additions and type changes. Your data stays in the browser.'],
+    tr: ['API yanıtında ne değişti?', 'İki JSON örneğini karşılaştır. Kaybolan alanları, yeni alanları ve tür değişikliklerini gör. Veriler tarayıcıda kalır. VS Code ve Visual Studio’da da çalışır.'],
+    en: ['What changed in the API response?', 'Compare two JSON samples to spot missing fields, additions and type changes. Your data stays in the browser. Also available in VS Code and Visual Studio.'],
   },
   kordugum: {
     name: 'kördüğüm', color: '#23315e', english: 'en/',
@@ -42,8 +42,8 @@ const programs = {
   },
   kilit: {
     name: 'kilit', color: '#17455c',
-    tr: ['Bu taşıma canlıdaki tabloyu kilitler mi?', 'SQL’i gömülü bir Postgres’te çalıştırır, hangi tablonun ne zamana kadar okunamadığını ya da yazılamadığını gösterir. --siki ile uyarılar da CI işini durdurur.'],
-    en: ['Will this migration lock a live table?', 'Runs your SQL in an embedded Postgres and shows which tables cannot be read or written, and until when. Use --siki to fail CI on warnings.'],
+    tr: ['Bu taşıma canlıdaki tabloyu kilitler mi?', 'SQL’i gömülü bir Postgres’te çalıştırır, hangi tablonun ne zamana kadar okunamadığını ya da yazılamadığını gösterir. --siki ile uyarılar da CI işini durdurur. VS Code ve Visual Studio’da da çalışır.'],
+    en: ['Will this migration lock a live table?', 'Runs your SQL in an embedded Postgres and shows which tables cannot be read or written, and until when. Use --siki to fail CI on warnings. Also available in VS Code and Visual Studio.'],
   },
   kaynak: {
     name: 'kaynak', color: '#4b2e5e',
@@ -52,8 +52,8 @@ const programs = {
   },
   gerisar: {
     name: 'gerisar', color: '#1d4a63',
-    tr: ['Bu değişken ne zaman bozuldu?', 'Python programını satır satır kaydeder, ileri geri sardırır. Komut satırında --haric ile dosya ve klasörleri kaydın dışında tutabilirsin.'],
-    en: ['When did this variable go wrong?', 'Records a Python program line by line and lets you scrub back and forth. Use --haric to skip files and folders in the trace.'],
+    tr: ['Bu değişken ne zaman bozuldu?', 'Python programını satır satır kaydeder, ileri geri sardırır. Komut satırında --haric ile dosya ve klasörleri kaydın dışında tutabilirsin. VS Code ve Visual Studio’da da çalışır.'],
+    en: ['When did this variable go wrong?', 'Records a Python program line by line and lets you scrub back and forth. Use --haric to skip files and folders in the trace. Also available in VS Code and Visual Studio.'],
   },
   kanca: {
     name: 'kanca', color: '#5b2c00', download: true,
@@ -67,8 +67,8 @@ const programs = {
   },
   defter: {
     name: 'defter', color: '#4a1420',
-    tr: ['SQL denemek istiyorum, kurmadan.', 'Tablo aç, CSV yükle, SQL ile sor. Python ile yazılan veritabanında komut satırından CSV ve JSON çıktısı alabilirsin.'],
-    en: ['I want to try SQL without installing anything.', 'Create a table, load a CSV, query it. The Python database also exports CSV and JSON from the command line.'],
+    tr: ['SQL denemek istiyorum, kurmadan.', 'Tablo aç, CSV yükle, SQL ile sor. Python ile yazılan veritabanında komut satırından CSV ve JSON çıktısı alabilirsin. VS Code ve Visual Studio’da da çalışır.'],
+    en: ['I want to try SQL without installing anything.', 'Create a table, load a CSV, query it. The Python database also exports CSV and JSON from the command line. Also available in VS Code and Visual Studio.'],
   },
   hece: {
     name: 'hece', color: '#7b2d12',
