@@ -49,7 +49,7 @@ article h2 a:hover, article h3 a:hover { text-decoration: underline; text-decora
 .ara { padding: clamp(3rem, 8vw, 7rem) var(--kenar) 1.5rem; font-size: clamp(2.5rem, 7vw, 6rem); }
 
 
-.baslatici { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.5rem; }
+.baslatici { scroll-margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.5rem; }
 .baslatici a { padding: .75rem 1.5rem; background: var(--murekkep); color: var(--zemin); font-weight: 700; text-decoration: none; }
 .baslatici a:hover { text-decoration: underline; }
 .baslatici span { max-width: 34em; }
@@ -76,15 +76,16 @@ article h2 a:hover, article h3 a:hover { text-decoration: underline; text-decora
 article { overflow: hidden; }
 
 /* açılıştaki tabela */
-.tabela { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr)); gap: 4px; margin: 2rem 0 1.25rem; padding: 0; list-style: none; perspective: 60rem; }
+.tabela { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; margin: 2rem 0 1.25rem; padding: 0; list-style: none; perspective: 60rem; }
 .tabela a { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: .5rem; height: 100%; min-height: 5.5rem; padding: .5rem .75rem .625rem; background: var(--renk); color: #fff; text-decoration: none; transform-origin: 50% 0; }
 .tabela a::after { content: ""; position: absolute; inset: 2.75rem 0 auto; height: 1px; background: rgb(0 0 0 / .45); }
 .tabela b { font: 750 clamp(1.5rem, 2.4vw, 2.25rem)/1 Tabela, sans-serif; white-space: nowrap; overflow: hidden; }
 .tabela span { font-size: .9375rem; line-height: 1.25; }
 .tabela a:hover span { text-decoration: underline; }
-@media (min-width: 64rem) { .tabela { grid-template-columns: repeat(5, 1fr); } }
+@media (min-width: 44rem) { .tabela { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 30rem) {
   .tabela { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tabela li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
   .tabela a { padding-inline: .375rem; min-height: 5rem; }
   .tabela b { font-size: 1rem; }
   .tabela a::after { top: 2.25rem; }

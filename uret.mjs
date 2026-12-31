@@ -6,7 +6,7 @@ const owner = 'osmantugraseker35-lab';
 const site = `https://${owner}.github.io/`;
 const code = (repo) => `https://github.com/${owner}/${repo}`;
 // Sayfa, atolye.exe indirilebilir olmadan gönderilmez.
-const launcher = { published: true, url: `${code('atolye')}/releases/latest/download/atolye.exe` };
+const launcher = { published: true, url: `${code('atolye')}/releases/latest/download/atolye.exe`, color: '#4d4a12', kisa: { tr: 'tek pencereden', en: 'one window' } };
 
 const programs = {
   cizelge: {
@@ -208,8 +208,10 @@ ${models.slice(from, to).map(([repo, name, scale]) => `        <li><a href="${co
       </ul>`).join('\n')}
     </section>`;
   const order = lang === 'tr' ? [forEveryone, forDevelopers, forPrinters] : [forDevelopers, forEveryone, forPrinters];
-  const board = (lang === 'tr' ? [...everyone, ...developers] : [...developers, ...everyone])
-    .map((id, i) => `        <li><a href="#${id}" style="--renk: ${programs[id].color}; --i: ${i}" aria-label="${programs[id].name}: ${programs[id].kisa[lang]}"><b>${programs[id].name}</b><span>${programs[id].kisa[lang]}</span></a></li>`).join('\n');
+  const tiles = (lang === 'tr' ? [...everyone, ...developers] : [...developers, ...everyone]).map((id) => ({ id, ...programs[id] }));
+  if (launcher.published) tiles.push({ id: 'atolye', name: 'atölye', ...launcher });
+  const board = tiles
+    .map((p, i) => `        <li><a href="#${p.id}" style="--renk: ${p.color}; --i: ${i}" aria-label="${p.name}: ${p.kisa[lang]}"><b>${p.name}</b><span>${p.kisa[lang]}</span></a></li>`).join('\n');
   return `<!doctype html>
 <html lang="${lang}">
   <head>
@@ -239,7 +241,7 @@ ${models.slice(from, to).map(([repo, name, scale]) => `        <li><a href="${co
       <p><a href="https://github.com/${owner}">${owner}</a> <span><button type="button" class="tema" data-koyu="${w.dark}" data-acik="${w.light}" hidden></button> <a href="${w.otherUrl}" lang="${w.otherLang}" hreflang="${w.otherLang}">${w.other}</a></span></p>
       <h1>${w.heading}</h1>
       <p class="giris">${w.lead}</p>${launcher.published ? `
-      <p class="baslatici"><a href="${launcher.url}">${w.app}</a> <span>${w.launcher}</span> <a class="kaynak" href="${code('atolye')}">${w.source}<span class="gizli">: atölye</span></a></p>` : ''}
+      <p class="baslatici" id="atolye"><a href="${launcher.url}">${w.app}</a> <span>${w.launcher}</span> <a class="kaynak" href="${code('atolye')}">${w.source}<span class="gizli">: atölye</span></a></p>` : ''}
       <nav aria-label="${w.board}">
         <ul class="tabela">
 ${board}
