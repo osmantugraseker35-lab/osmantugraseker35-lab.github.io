@@ -164,7 +164,7 @@ const shot = (id, lang) => {
 };
 
 const shots = {
-  cizelge: ['Örnek okulun hazır ders programı: öğretmenler satırda, günler ve ders saatleri sütunda', 'A finished timetable for a sample school, with teachers as rows and lesson hours as columns. The labels in the picture are in Turkish'],
+  cizelge: ['Örnek okulun hazır ders programı: öğretmenler satırda, günler ve ders saatleri sütunda', 'A finished timetable for a sample school, with teachers as rows and lesson hours as columns'],
   suret: ['Örnek e-Arşiv faturası açık, IBAN’ı değiştirildiği için “imza geçersiz” damgası basılmış', 'A sample Turkish e-invoice with a “signature invalid” stamp because its IBAN was altered'],
   flowchartmaker: ['Tek mi çift mi şeması çalışırken: sıradaki kutu işaretli, sağda sayı isteniyor', 'An odd-or-even flowchart running: the current box is highlighted and the panel asks for a number'],
   'baski-kontrol': ['ALTAY kulesi modeli tablada, ince duvar ve çıkıntı uyarıları solda', 'The ALTAY turret model on the print bed with thin wall and overhang warnings'],
@@ -173,11 +173,11 @@ const shots = {
   kilit: ['Bir Postgres taşımasının komut komut hangi tabloyu okumaya ve yazmaya kapattığı', 'A Postgres migration, statement by statement, showing which table it blocks for reads and writes'],
   kaynak: ['Aynı dosyanın üç sürümü yan yana: bizim, ortak ata ve onların değişikliği', 'Three versions of one file side by side: ours, base and theirs'],
   gerisar: ['Bir Python programının kaydı: hata veren satır, değişkenlerin değerleri ve zaman çizgisi', 'A recorded Python run: the failing line, variable values and a timeline'],
-  kanca: ['Teslim listesi: gönderilen olaylar ve yeniden denenecek olanlar', 'A list of webhook deliveries, some sent and some waiting for retry. The labels in the picture are in Turkish'],
+  kanca: ['Teslim listesi: gönderilen olaylar ve yeniden denenecek olanlar', 'A list of webhook deliveries, some delivered and some waiting for retry'],
   beraber: ['Ayşe, Berk ve Ceren adlı üç örnek yazarın metinleri birleşmiş ve aynı', 'Three sample writers whose texts have merged and match'],
   cogunluk: ['Beş sunuculu kümede seçilmiş lider ve aralarında giden iletiler', 'A five-server cluster with an elected leader and messages moving between nodes'],
   defter: ['Üç tabloluk kitaplık veritabanı ve geri gelmeyen kitapları soran SQL sorgusu', 'A three-table library database and an SQL query for books not yet returned'],
-  hece: ['Kelimeleri hecelerine ayıran Türkçe sözdizimli program ve çıktısı', 'A program with Turkish keywords that splits words into syllables, and its output. The labels in the picture are in Turkish'],
+  hece: ['Kelimeleri hecelerine ayıran Türkçe sözdizimli program ve çıktısı', 'A program with Turkish keywords that splits words into syllables, and its output'],
   arabul: ['“kanatlarımızdakilerden” araması kök ve eklerine ayrılmış, altında bulunan sayfalar', 'A search for a heavily suffixed Turkish word, split into root and suffixes, with matching pages'],
 };
 
