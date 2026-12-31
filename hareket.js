@@ -1,4 +1,4 @@
-// Çizimler görünür olunca bir kez oynar, üzerine gelince ya da dokununca yeniden.
+// Tabela ve çizimler görünür olunca bir kez oynar.
 if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
   const harfler = 'abcçdefgğhıijklmnoöprsştuüvyz';
 
@@ -24,18 +24,8 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'Intersecti
     }
   }, { threshold: 0.35 });
 
-  for (const el of document.querySelectorAll('.sahne, .tabela a, .maketler li')) {
+  for (const el of document.querySelectorAll('.sahne, .tabela a')) {
     el.classList.add('anim', 'kur');
     goz.observe(el);
-    const yeniden = () => {
-      if (el.classList.contains('kur') || el.getAnimations({ subtree: true }).some((a) => a.playState === 'running')) return;
-      el.style.setProperty('--i', 0);
-      el.classList.remove('anim');
-      void el.getBoundingClientRect();
-      el.classList.add('anim');
-      karistir(el);
-    };
-    el.addEventListener('pointerenter', yeniden);
-    el.addEventListener('click', yeniden);
   }
 }

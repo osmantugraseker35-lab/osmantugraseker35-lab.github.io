@@ -116,6 +116,14 @@ const models = [
   ['Sancar_SIDA_3D_Maket', 'SANCAR', '1:75'],
 ];
 
+// models listesindeki sıraya göre: başlık, ilk, son.
+const kinds = [
+  [{ tr: 'Hava', en: 'Air' }, 0, 9],
+  [{ tr: 'Kara', en: 'Land' }, 9, 17],
+  [{ tr: 'Füze', en: 'Missiles' }, 17, 20],
+  [{ tr: 'Deniz', en: 'Sea' }, 20, 25],
+];
+
 const words = {
   tr: {
     notice: 'Yazılımlar, maketler ve belgeler hata içerebilir. Önemli işlemlerden önce sonuçları doğrulayın ve verilerinizi yedekleyin. Hatalı hesaplama, eksik veya yanlış sonuç, veri kaybı, kullanım hatası ya da bu içeriklerin kullanımından doğabilecek diğer zararlar için yürürlükteki hukukun izin verdiği ölçüde hiçbir sorumluluk kabul etmiyorum.', disclaimer: 'Sorumluluk reddi',
@@ -192,9 +200,10 @@ ${developers.map((id) => row(id, 3, false)).join('\n')}
   const forPrinters = `    <section aria-labelledby="maket" class="maketler">
       <h2 id="maket">${w.models}</h2>
       <p>${w.modelsLead}</p>
+${kinds.map(([kind, from, to]) => `      <h3>${kind[lang]}</h3>
       <ul>
-${models.map(([repo, name, scale]) => `        <li><a href="${code(repo)}"><img src="${up}resim/${repo}.webp" alt="${name} ${scale && `${scale} `}${w.model}" width="720" height="450" loading="lazy"><span>${name}</span>${scale && ` <span class="olcek">${scale}</span>`}</a></li>`).join('\n')}
-      </ul>
+${models.slice(from, to).map(([repo, name, scale]) => `        <li><a href="${code(repo)}"><img src="${up}resim/${repo}.webp" alt="${name} ${scale && `${scale} `}${w.model}" width="720" height="450" loading="lazy"><span>${name}</span>${scale && ` <span class="olcek">${scale}</span>`}</a></li>`).join('\n')}
+      </ul>`).join('\n')}
     </section>`;
   const order = lang === 'tr' ? [forEveryone, forDevelopers, forPrinters] : [forDevelopers, forEveryone, forPrinters];
   const board = (lang === 'tr' ? [...everyone, ...developers] : [...developers, ...everyone])
