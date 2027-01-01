@@ -49,11 +49,13 @@ article h2 a:hover, article h3 a:hover { text-decoration: underline; text-decora
 .ara { padding: clamp(3rem, 8vw, 7rem) var(--kenar) 1.5rem; font-size: clamp(2.5rem, 7vw, 6rem); }
 
 
-.baslatici { scroll-margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.5rem; }
+.baslatici { scroll-margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: 1.5rem; }
+.baslatici p { display: flex; flex: 1 1 22rem; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin: 0; }
 .baslatici a { padding: .75rem 1.5rem; background: var(--murekkep); color: var(--zemin); font-weight: 700; text-decoration: none; }
 .baslatici a:hover { text-decoration: underline; }
 .baslatici span { max-width: 34em; }
 .baslatici .kaynak { padding-inline: 0; background: none; color: inherit; font-weight: 400; text-decoration: underline; }
+.baslatici img { display: block; width: min(100%, 18rem); height: auto; }
 .maketler { padding: clamp(3rem, 8vw, 7rem) var(--kenar) clamp(2rem, 5vw, 4rem); max-width: calc(108rem + 2 * var(--kenar)); margin: 0 auto; }
 .maketler h2 { font-size: clamp(2.5rem, 7vw, 6rem); }
 .maketler > p { margin-top: 1rem; max-width: 44em; }

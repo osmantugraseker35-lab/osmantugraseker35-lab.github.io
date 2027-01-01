@@ -6,8 +6,7 @@ const owner = 'osmantugraseker35-lab';
 const site = `https://${owner}.github.io/`;
 const code = (repo) => `https://github.com/${owner}/${repo}`;
 const download = (repo, file = `${repo}.exe`) => `${code(repo)}/releases/latest/download/${file}`;
-// project-launcher sürümü çıkınca published: true yapılır.
-const launcher = { published: false, url: `${code('project-launcher')}/releases/latest/download/project-launcher.exe`, name: { tr: 'atölye', en: 'Project Launcher' }, color: '#4d4a12', kisa: { tr: 'tek pencereden', en: 'one window' } };
+const launcher = { published: true, url: `${code('project-launcher')}/releases/latest/download/project-launcher.exe`, name: { tr: 'atölye', en: 'Project Launcher' }, color: '#4d4a12', kisa: { tr: 'tek pencereden', en: 'one window' } };
 
 const programs = {
   cizelge: {
@@ -164,6 +163,7 @@ const shot = (id, lang) => {
 };
 
 const shots = {
+  atolye: ['atölye penceresi: projeler alt alta, her birinin yanında İndir düğmesi', 'The Project Launcher window: projects in a list, each with a Download button'],
   cizelge: ['Örnek okulun hazır ders programı: öğretmenler satırda, günler ve ders saatleri sütunda', 'A finished timetable for a sample school, with teachers as rows and lesson hours as columns'],
   suret: ['Örnek e-Arşiv faturası açık, IBAN’ı değiştirildiği için “imza geçersiz” damgası basılmış', 'A sample Turkish e-invoice with a “signature invalid” stamp because its IBAN was altered'],
   flowchartmaker: ['Tek mi çift mi şeması çalışırken: sıradaki kutu işaretli, sağda sayı isteniyor', 'An odd-or-even flowchart running: the current box is highlighted and the panel asks for a number'],
@@ -269,7 +269,10 @@ ${models.slice(from, to).map(([repo, name, scale]) => `        <li><a href="${co
       <p><a href="https://github.com/${owner}">${owner}</a> <span><button type="button" class="tema" data-koyu="${w.dark}" data-acik="${w.light}" hidden></button> <a href="${w.otherUrl}" lang="${w.otherLang}" hreflang="${w.otherLang}">${w.other}</a></span></p>
       <h1>${w.heading}</h1>
       <p class="giris">${w.lead}</p>${launcher.published ? `
-      <p class="baslatici" id="atolye"><a href="${launcher.url}">${w.app}</a> <span>${w.launcher}</span> <a class="kaynak" href="${code('project-launcher')}">${w.source}<span class="gizli">: ${launcher.name[lang]}</span></a></p>` : ''}
+      <div class="baslatici" id="atolye">
+        <p><a href="${launcher.url}">${w.app}</a> <span>${w.launcher}</span> <a class="kaynak" href="${code('project-launcher')}">${w.source}<span class="gizli">: ${launcher.name[lang]}</span></a></p>
+        <img src="${up}${shot('atolye', lang)}" alt="${escape(shots.atolye[lang === 'tr' ? 0 : 1])}" width="860" height="620">
+      </div>` : ''}
       <nav aria-label="${w.board}">
         <ul class="tabela">
 ${board}
